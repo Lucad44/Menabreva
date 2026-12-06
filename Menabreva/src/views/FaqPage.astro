@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbNode, faqNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const f = t.faqPage;
+const site = Astro.site!;
+const schema = [
+  breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: f.breadcrumb, path: path('faq', locale) }]),
+  faqNode(t.faq.flatMap((g) => g.items)),
+];
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<Base locale={locale} page="faq" title={f.seo.title} description={f.seo.description} ogImage={f.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={f.hero.eyebrow} title={f.hero.title} lead={f.hero.lead} crumb={f.breadcrumb}>
+    <nav class="jump" aria-label="Argomenti">
+      {t.faq.map((g) => <a href={`#${slug(g.title)}`}>{g.title}</a>)}
+    </nav>
+  </PageHero>
+
+  {t.faq.map((g, i) => (
+    <section id={slug(g.title)} class:list={['section', 'section--tight', 'group', { 'on-paper-2': i % 2 === 0 }]} aria-labelledby={`${slug(g.title)}-t`}>
+      <div class="wrap group-grid">
+        <h2 id={`${slug(g.title)}-t`} class="h2-sm">{g.title}</h2>
+        <FaqList items={g.items} />
+      </div>
+    </section>
+  ))}
+
+  <CtaBand locale={locale} title={f.more.title} text={f.more.text} image="kiteControluce" />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .jump a { padding: 0.55rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+  .jump a:hover { border-color: var(--ink); }
+  .group { scroll-margin-top: 4rem; }
+  .group-grid { display: grid; gap: 2rem; }
+  @media (min-width: 1000px) { .group-grid { grid-template-columns: 0.7fr 1.3fr; gap: 5rem; } }
+</style>

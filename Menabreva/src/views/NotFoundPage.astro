@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import { images } from '../lib/images';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const n = t.notFound;
+---
+<Base locale={locale} page={null} title={n.seo.title} description={n.seo.description} noindex>
+  <section class="nf on-dark">
+    <div class="nf-bg media" aria-hidden="true"><Img src={images.kiteControluce} alt="" priority sizes="100vw" widths={[480, 960, 1600]} /></div>
+    <div class="wrap nf-inner">
+      <p class="eyebrow">{n.eyebrow}</p>
+      <h1>{n.title}</h1>
+      <p class="lead">{n.text}</p>
+      <a class="btn btn--light" href={path('home', locale)}>{n.home}</a>
+      <p class="nf-links">{n.links}: {t.ui.nav.slice(0, 4).map((l, i) => <>{i > 0 && ' · '}<a href={path(l.key, locale)}>{l.label}</a></>)}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { position: relative; isolation: isolate; min-height: 75svh; display: flex; align-items: center; overflow: hidden; }
+  .nf-bg { position: absolute; inset: 0; z-index: -1; }
+  .nf-bg::after { content: ''; position: absolute; inset: 0; background: rgb(11 38 51 / 0.72); }
+  .nf-inner { display: grid; gap: 1.5rem; justify-items: start; padding-block: 5rem; }
+  .nf h1 { max-width: 14ch; }
+  .nf-links a { color: var(--gold-300); }
+</style>

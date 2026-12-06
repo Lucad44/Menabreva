@@ -1,0 +1,54 @@
+---
+/** Illustrative chart of a typical sunny day on Lake Como: Tivano in the morning, Breva in the afternoon. */
+import { getContent, type Locale } from '../i18n';
+interface Props { locale: Locale; id?: string }
+const { locale, id = 'wind' } = Astro.props;
+const d = getContent(locale).spot.wind.diagram;
+const hours = [6, 8, 10, 12, 14, 16, 18, 20];
+const x = (h: number) => 40 + (h - 6) * (720 / 14);
+const tivano = 'M40,240 C60,172 78,136 100,136 C126,136 150,152 176,186 C202,220 228,238 270,240 Z';
+const breva = 'M300,240 C340,238 370,200 400,150 C430,96 462,72 502,68 C542,64 576,70 610,96 C650,126 680,190 720,228 C735,238 746,240 760,240 Z';
+---
+<figure class="wind reveal">
+  <svg viewBox="0 0 800 290" role="img" aria-labelledby={`${id}-t ${id}-d`} preserveAspectRatio="xMidYMid meet">
+    <title id={`${id}-t`}>{d.title}</title>
+    <desc id={`${id}-d`}>{d.desc}</desc>
+    <g class="grid" aria-hidden="true">
+      {[80, 160].map((y) => <line x1="40" x2="760" y1={y} y2={y} />)}
+      <line class="base" x1="40" x2="760" y1="240" y2="240" />
+      {hours.map((h) => (
+        <g>
+          <line x1={x(h)} x2={x(h)} y1="240" y2="246" class="base" />
+          <text x={x(h)} y="268" text-anchor="middle">{`${h}:00`}</text>
+        </g>
+      ))}
+    </g>
+    <path class="area tivano" d={tivano} pathLength="1" />
+    <path class="area breva" d={breva} pathLength="1" />
+    <text class="lbl lbl-t" x="104" y="118" text-anchor="middle">{d.morning}</text>
+    <text class="lbl lbl-c" x="286" y="226" text-anchor="middle">{d.calm}</text>
+    <text class="lbl lbl-b" x="505" y="50" text-anchor="middle">{d.afternoon}</text>
+  </svg>
+  <figcaption>{d.note}</figcaption>
+</figure>
+
+<style>
+  .wind { width: 100%; }
+  svg { width: 100%; height: auto; overflow: visible; }
+  .grid line { stroke: rgb(247 244 237 / 0.12); stroke-width: 1; }
+  .grid .base { stroke: rgb(247 244 237 / 0.45); }
+  .grid text { fill: rgb(247 244 237 / 0.75); font: 500 15px var(--f-sans); }
+  .area { stroke-width: 2.5; stroke-linejoin: round; }
+  .tivano { fill: rgb(111 155 171 / 0.3); stroke: #9cc0cc; }
+  .breva { fill: rgb(240 194 123 / 0.3); stroke: var(--gold-300); }
+  .lbl { font: italic 400 21px var(--f-display); }
+  .lbl-t { fill: #b9d3db; }
+  .lbl-b { fill: var(--gold-300); }
+  .lbl-c { fill: rgb(247 244 237 / 0.6); font-size: 15px; }
+  figcaption { color: rgb(247 244 237 / 0.75); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .area { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; transition: stroke-dashoffset 1.8s var(--ease), fill-opacity 1s ease 0.9s; }
+    :global(.js) .breva { transition-delay: 0.5s, 1.4s; }
+    :global(.js) .wind.is-in .area { stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+</style>

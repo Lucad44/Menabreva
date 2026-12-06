@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { images } from '../lib/images';
+import { breadcrumbNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const c = t.chiSiamo;
+const site = Astro.site!;
+const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: c.breadcrumb, path: path('chiSiamo', locale) }])];
+const initials = (n: string) => (n.startsWith('[[') ? '?' : n.split(' ').map((p) => p[0]).slice(0, 2).join(''));
+---
+<Base locale={locale} page="chiSiamo" title={c.seo.title} description={c.seo.description} ogImage={c.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumb={c.breadcrumb} image="lagoMontagne" />
+
+  <section class="section section--tight" aria-labelledby="story-title">
+    <div class="wrap story">
+      <h2 id="story-title" class="h2-sm">{c.story.title}</h2>
+      <p class="ph-note story-text">{c.story.text}</p>
+    </div>
+  </section>
+
+  <section class="section on-paper-2" aria-labelledby="values-title">
+    <div class="wrap">
+      <p class="eyebrow">{c.values.eyebrow}</p>
+      <h2 id="values-title" class="h2-sm">{c.values.title}</h2>
+      <ul role="list" class="values">
+        {c.values.items.map((v, i) => (
+          <li class="reveal" style={`--d:${(i % 4) * 0.08}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap team-grid">
+      <div class="team-intro">
+        <p class="eyebrow">{c.team.eyebrow}</p>
+        <h2 id="team-title" class="h2-sm">{c.team.title}</h2>
+        <p class="lead">{c.team.lead}</p>
+        <div class="media team-media reveal"><Img src={images.istruttoreRadio} alt={t.alt.istruttoreRadio} sizes="(min-width: 1000px) 40vw, 100vw" widths={[480, 720, 960]} /></div>
+      </div>
+      <ul role="list" class="members">
+        {c.team.members.map((m) => (
+          <li class="member reveal">
+            <span class="avatar" aria-hidden="true">{initials(m.name)}</span>
+            <div>
+              <h3>{m.name}</h3>
+              <p class="role">{m.role}</p>
+              <p class="bio">{m.bio}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-dark" aria-labelledby="cert-title">
+    <div class="wrap cert">
+      <figure class="cert-img reveal">
+        <Img src={images.diploma} alt={t.alt.diploma} sizes="(min-width: 900px) 340px, 70vw" widths={[300, 436]} />
+      </figure>
+      <div class="cert-text">
+        <h2 id="cert-title" class="h2-sm">{c.cert.title}</h2>
+        <p class="prose">{c.cert.text}</p>
+        <a class="btn btn--light" href={path('istruttore', locale)}>{c.cert.link}</a>
+        <div class="partner">
+          <h3 class="partner-title">{c.partner.title}</h3>
+          <div class="partner-logo"><Img src={images.systech} alt={t.alt.systech} widths={[240, 480]} sizes="240px" /></div>
+          <p>{c.partner.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} title={t.home.contact.title} text={t.home.contact.text} image="kiteBorgo" />
+</Base>
+
+<style>
+  .story { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .story { grid-template-columns: 1fr 1.2fr; gap: 5rem; } }
+  .story-text { font-size: var(--step-1); }
+  .values { display: grid; gap: 2.5rem 2rem; margin-top: 3rem; }
+  @media (min-width: 640px) { .values { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .values { grid-template-columns: repeat(4, 1fr); } }
+  .values li { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .values p { color: var(--ink-soft); }
+  .team-grid { display: grid; gap: 3rem; }
+  @media (min-width: 1000px) { .team-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .team-intro { display: grid; gap: 1.25rem; align-content: start; }
+  .team-media { aspect-ratio: 3 / 2; border-radius: var(--radius); margin-top: 1rem; }
+  .members { display: grid; gap: 1.5rem; align-content: start; }
+  .member { display: grid; grid-template-columns: 64px 1fr; gap: 1.25rem; padding: 1.5rem; background: var(--breva-100); border-radius: var(--radius); }
+  .avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--lake-900); color: var(--gold-300); font-family: var(--f-display); font-size: 1.4rem; }
+  .role { font-size: 0.9rem; color: var(--sunset-700); font-weight: 600; margin: 0.2rem 0 0.6rem; }
+  .bio { color: var(--ink-soft); }
+  .cert { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .cert { grid-template-columns: 340px 1fr; gap: 5rem; } }
+  .cert-img { margin: 0; max-width: 340px; transform: rotate(-2deg); filter: drop-shadow(0 20px 40px rgb(0 0 0 / 0.35)); }
+  .cert-text { display: grid; gap: 1.25rem; justify-items: start; }
+  .partner { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-light); display: grid; gap: 0.75rem; }
+  .partner-title { font-family: var(--f-sans); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--gold-300); }
+  .partner-logo { background: #fff; padding: 0.75rem 1rem; border-radius: var(--radius); width: 240px; }
+  .partner p { color: rgb(247 244 237 / 0.8); }
+</style>

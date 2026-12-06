@@ -1,0 +1,328 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import CourseCard from '../components/CourseCard.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WindDiagram from '../components/WindDiagram.astro';
+import { images, type ImageKey } from '../lib/images';
+import { business } from '../lib/business';
+import { faqNode } from '../lib/schema';
+import { getContent, path, type Locale, type RouteKey } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const h = t.home;
+const homeFaq = t.faq.flatMap((g) => g.items).filter((i) => i.home);
+const href = (ref: string) => {
+  const [key, hash] = ref.split('#');
+  return path(key as RouteKey, locale) + (hash ? `#${hash}` : '');
+};
+---
+<Base locale={locale} page="home" title={h.seo.title} description={h.seo.description} ogImage={h.seo.ogImage} schema={[faqNode(homeFaq)]}>
+  <!-- HERO -->
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="hero-media media">
+      <Img src={images.kiteBorgo} alt={t.alt.kiteBorgo} priority sizes="100vw" widths={[480, 720, 960, 1280, 1600, 1920]} position="58% 50%" />
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">{h.hero.eyebrow}</p>
+      <h1 id="hero-title">{h.hero.titleBefore} <em>{h.hero.titleAccent}</em></h1>
+      <p class="hero-lead">{h.hero.lead}</p>
+      <div class="hero-cta">
+        <a class="btn" href={`${path('contatti', locale)}#prenota`}>{t.ui.cta.bookLesson}<Icon name="arrow" /></a>
+        <a class="link-arrow hero-secondary" href={path('corsi', locale)}>{h.hero.secondary}</a>
+      </div>
+    </div>
+  </section>
+  <div class="facts">
+    <ul role="list" class="wrap facts-list">
+      {h.hero.facts.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+
+  <!-- INTRO / EXPERIENCE -->
+  <section class="section intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h2 id="intro-title" class="eyebrow">{h.intro.eyebrow}</h2>
+      <p class="intro-text display reveal">{h.intro.text}</p>
+      <ol role="list" class="pillars">
+        {h.intro.pillars.map((p, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PATHS -->
+  <section class="section on-paper-2 paths" aria-labelledby="paths-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">{h.paths.eyebrow}</p>
+          <h2 id="paths-title">{h.paths.title}</h2>
+        </div>
+        <p class="lead">{h.paths.lead}</p>
+      </div>
+      <ol role="list" class="path-list">
+        {h.paths.items.map((p, i) => (
+          <li class="reveal">
+            <a class="path" href={href(p.href)}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="path-who">{p.who}</span>
+              <span class="path-body">
+                <span class="path-what">{p.what}</span>
+                <span class="path-go link-arrow">{p.link}</span>
+              </span>
+              <span class="path-img media" aria-hidden="true">
+                <Img src={images[p.image as ImageKey]} alt="" sizes="200px" widths={[200, 400]} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="section courses" aria-labelledby="courses-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">{h.courses.eyebrow}</p>
+          <h2 id="courses-title" class="h2-sm">{h.courses.title}</h2>
+        </div>
+        <p class="lead">{h.courses.lead}</p>
+      </div>
+    </div>
+    <ul role="list" class="course-track">
+      {t.courses.map((c, i) => <li class="reveal" style={`--d:${i * 0.08}s`}><CourseCard locale={locale} course={c} index={i} /></li>)}
+    </ul>
+    <div class="wrap courses-more">
+      <a class="btn btn--ghost" href={path('corsi', locale)}>{t.ui.cta.allCourses}<Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- STAY & EAT -->
+  <section class="section on-paper-2 stay" aria-labelledby="stay-title">
+    <div class="wrap stay-grid">
+      <div class="stay-collage">
+        <figure class="c1 reveal">
+          <div class="media media--zoom"><Img src={images.khIngresso} alt={t.alt.khIngresso} sizes="(min-width: 1000px) 30vw, 60vw" widths={[360, 540, 720, 960]} /></div>
+          <figcaption>{h.stay.captions[0]}</figcaption>
+        </figure>
+        <figure class="c2 reveal" style="--d:.1s">
+          <div class="media media--zoom"><Img src={images.khRelax} alt={t.alt.khRelax} sizes="(min-width: 1000px) 22vw, 40vw" widths={[300, 480, 720]} /></div>
+          <figcaption>{h.stay.captions[1]}</figcaption>
+        </figure>
+        <figure class="c3 reveal" style="--d:.2s">
+          <div class="media media--zoom"><Img src={images.grigliata} alt={t.alt.grigliata} sizes="(min-width: 1000px) 26vw, 55vw" widths={[360, 540, 720, 960]} position="50% 60%" /></div>
+          <figcaption>{h.stay.captions[2]}</figcaption>
+        </figure>
+      </div>
+      <div class="stay-text">
+        <p class="eyebrow">{h.stay.eyebrow}</p>
+        <h2 id="stay-title" class="h2-sm">{h.stay.title}</h2>
+        <p class="prose">{h.stay.text}</p>
+        <div class="stay-links">
+          <a class="link-arrow" href={path('kiteHouse', locale)}>{h.stay.linkStay}</a>
+          <a class="link-arrow" href={path('cucina', locale)}>{h.stay.linkFood}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPOT & WIND -->
+  <section class="section on-dark spot" aria-labelledby="spot-title">
+    <div class="wrap spot-grid">
+      <div>
+        <p class="eyebrow">{h.spot.eyebrow}</p>
+        <h2 id="spot-title" class="h2-sm">{h.spot.title}</h2>
+        <p class="prose">{h.spot.text}</p>
+        <a class="link-arrow spot-link" href={path('spot', locale)}>{h.spot.link}</a>
+      </div>
+      <WindDiagram locale={locale} id="wind-home" />
+    </div>
+    <div class="wrap spot-photo media reveal">
+      <Img src={images.lagoMontagne} alt={t.alt.lagoMontagne} sizes="(min-width: 1320px) 1320px, 100vw" widths={[480, 720, 960, 1320, 1800]} position="50% 55%" />
+    </div>
+  </section>
+
+  <!-- VIBE -->
+  <section class="section vibe" aria-labelledby="vibe-title">
+    <div class="wrap vibe-grid">
+      <div class="vibe-text">
+        <p class="eyebrow">{h.vibe.eyebrow}</p>
+        <h2 id="vibe-title" class="h2-sm">{h.vibe.title}</h2>
+        <p class="prose">{h.vibe.text}</p>
+        <div class="vibe-links">
+          <a class="link-arrow" href={path('camp', locale)}>{h.vibe.link}</a>
+          <a class="link-arrow" href={business.social.instagram.url} target="_blank" rel="noopener">{h.vibe.instagram}<span class="sr-only"> {t.ui.externalLink}</span></a>
+        </div>
+      </div>
+      <div class="vibe-mosaic">
+        <div class="m1 media reveal"><Img src={images.campTramonto} alt={t.alt.campTramonto} sizes="(min-width: 1000px) 34vw, 90vw" widths={[480, 720, 960, 1280]} /></div>
+        <div class="m2 media reveal" style="--d:.1s"><Img src={images.lezione} alt={t.alt.lezione} sizes="(min-width: 1000px) 20vw, 45vw" widths={[300, 480, 753]} /></div>
+        <div class="m3 media reveal" style="--d:.2s"><Img src={images.campTurchese} alt={t.alt.campTurchese} sizes="(min-width: 1000px) 20vw, 45vw" widths={[300, 480, 720]} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section--tight on-paper-2 quotes" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <p class="eyebrow">{h.testimonials.eyebrow}</p>
+      <h2 id="quotes-title" class="h2-sm">{h.testimonials.title}</h2>
+      <ul role="list" class="quote-list">
+        {h.testimonials.items.map((q, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <figure>
+              <blockquote><p>{q.quote}</p></blockquote>
+              <figcaption><strong>{q.name}</strong> · {q.meta}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-sec" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <p class="eyebrow">{h.faq.eyebrow}</p>
+        <h2 id="faq-title" class="h2-sm">{h.faq.title}</h2>
+        <a class="link-arrow" href={path('faq', locale)}>{h.faq.link}</a>
+      </div>
+      <FaqList items={homeFaq} />
+    </div>
+  </section>
+
+  <CtaBand locale={locale} eyebrow={h.contact.eyebrow} title={h.contact.title} text={h.contact.text} />
+</Base>
+
+<style>
+  /* HERO */
+  .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--lake-900); }
+  .hero-media { position: relative; height: 52svh; min-height: 300px; background: var(--lake-800); }
+  .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 38 51 / 0.15) 0%, rgb(11 38 51 / 0) 45%, rgb(11 38 51 / 0.9) 92%, var(--lake-900) 100%); }
+  .hero-inner { position: relative; margin-top: -4.5rem; padding-block: 0 clamp(2.5rem, 7vw, 5rem); }
+  @media (min-width: 900px) {
+    .hero { min-height: min(92svh, 880px); }
+    .hero-media { position: absolute; inset: 0; height: auto; z-index: -1; }
+    .hero-media::after { background: linear-gradient(180deg, rgb(6 25 35 / 0.35) 0%, rgb(6 25 35 / 0.05) 30%, rgb(6 25 35 / 0.55) 62%, rgb(6 25 35 / 0.9) 100%); }
+    .hero-inner { margin-top: 0; padding-top: 7rem; }
+  }
+  .hero h1 { max-width: 13ch; margin-bottom: 1.5rem; text-shadow: 0 2px 30px rgb(6 25 35 / 0.35); }
+  .hero h1 em { color: var(--gold-300); }
+  .hero-lead { max-width: 44ch; font-size: var(--step-1); line-height: 1.5; color: rgb(247 244 237 / 0.92); }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+  .hero-secondary { color: var(--breva-50); }
+  .facts { background: var(--lake-950); color: var(--breva-50); }
+  .facts-list { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; padding-block: 1.1rem; font-size: 0.93rem; }
+  .facts-list li { display: flex; align-items: center; gap: 0.6rem; }
+  .facts-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-300); }
+
+  /* INTRO */
+  .intro-text { font-size: var(--step-3); line-height: 1.22; letter-spacing: -0.015em; max-width: 26ch; }
+  @media (min-width: 900px) { .intro-text { max-width: 30ch; } }
+  .pillars { display: grid; gap: 2.5rem 2rem; margin-top: clamp(3rem, 8vw, 6rem); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .pillars { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .pillars { grid-template-columns: repeat(4, 1fr); } }
+  .pillars li { border-top: 1px solid var(--ink); padding-top: 1.1rem; display: grid; gap: 0.6rem; align-content: start; }
+  .pillars h3 { font-size: var(--step-2); }
+  .pillars p { color: var(--ink-soft); }
+
+  /* PATHS */
+  .path-list { border-top: 1px solid var(--line); }
+  .path {
+    display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; align-items: baseline;
+    padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; position: relative;
+    transition: background-color 0.3s var(--ease), padding 0.4s var(--ease);
+  }
+  .path-who { font-family: var(--f-display); font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.01em; }
+  .path-body { grid-column: 2; display: grid; gap: 0.6rem; justify-items: start; }
+  .path-what { color: var(--ink-soft); max-width: 52ch; }
+  .path-img { display: none; }
+  @media (min-width: 1000px) {
+    .path { grid-template-columns: 3.5rem 1.1fr 1.2fr 200px; gap: 2.5rem; align-items: center; padding: 1.8rem 1rem; }
+    .path-body { grid-column: 3; }
+    .path-img { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); opacity: 0.85; transition: opacity 0.4s; }
+    .path:hover { background: var(--breva-50); }
+    .path:hover .path-img { opacity: 1; }
+  }
+
+  /* COURSES */
+  .course-track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 380px); gap: 1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    padding: 0 var(--gutter) 1rem; scrollbar-width: thin;
+  }
+  .course-track > li { scroll-snap-align: start; }
+  @media (min-width: 1000px) {
+    .course-track { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; padding: 0; gap: 1.5rem; }
+  }
+  .courses-more { margin-top: 2.5rem; }
+
+  /* STAY */
+  .stay-grid { display: grid; gap: 3rem; align-items: center; }
+  .stay-collage { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+  .stay-collage figure { margin: 0; }
+  .stay-collage .media { border-radius: var(--radius); }
+  .c1 { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+  .c1 .media { aspect-ratio: 3 / 4; }
+  .c2 { grid-column: 8 / span 5; align-self: end; }
+  .c2 .media { aspect-ratio: 1; }
+  .c3 { grid-column: 5 / span 8; }
+  .c3 .media { aspect-ratio: 4 / 3; }
+  .stay-text { display: grid; gap: 1.25rem; }
+  .stay-links, .vibe-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 0.5rem; }
+  @media (min-width: 1000px) {
+    .stay-grid { grid-template-columns: 1.2fr 0.8fr; gap: 5rem; }
+    .c3 { margin-top: -18%; }
+  }
+
+  /* SPOT */
+  .spot-grid { display: grid; gap: 3rem; align-items: center; }
+  .spot-grid h2 { margin-bottom: 1.25rem; }
+  .spot-link { margin-top: 1.5rem; color: var(--gold-300); }
+  @media (min-width: 1000px) { .spot-grid { grid-template-columns: 0.85fr 1.15fr; gap: 5rem; } }
+  .spot-photo { margin-top: clamp(3rem, 8vw, 6rem); aspect-ratio: 16 / 9; border-radius: var(--radius); }
+  @media (min-width: 800px) { .spot-photo { aspect-ratio: 21 / 8; } }
+
+  /* VIBE */
+  .vibe-grid { display: grid; gap: 3rem; align-items: center; }
+  .vibe-text { display: grid; gap: 1.25rem; }
+  .vibe-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .vibe-mosaic .media { border-radius: var(--radius); }
+  .m1 { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .m2, .m3 { aspect-ratio: 1; }
+  @media (min-width: 1000px) {
+    .vibe-grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; }
+    .vibe-mosaic { grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; }
+    .m1 { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: auto; min-height: 100%; }
+    .m2, .m3 { aspect-ratio: 4 / 3.2; }
+  }
+
+  /* QUOTES */
+  .quote-list { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  @media (min-width: 900px) { .quote-list { grid-template-columns: repeat(3, 1fr); } }
+  .quote-list figure { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; margin: 0; padding: 1.75rem; background: var(--breva-50); border-radius: var(--radius); }
+  blockquote { font-family: var(--f-display); font-style: italic; font-size: var(--step-1); line-height: 1.4; }
+  blockquote::before { content: '“'; display: block; font-size: 3.5rem; line-height: 0.6; color: var(--sunset-600); margin-bottom: 0.5rem; font-style: normal; }
+  .quote-list figcaption { font-family: var(--f-sans); font-style: normal; font-size: 0.92rem; }
+
+  /* FAQ */
+  .faq-grid { display: grid; gap: 2.5rem; }
+  .faq-head { display: grid; gap: 1.25rem; align-content: start; }
+  @media (min-width: 1000px) {
+    .faq-grid { grid-template-columns: 0.75fr 1.25fr; gap: 5rem; }
+    .faq-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>

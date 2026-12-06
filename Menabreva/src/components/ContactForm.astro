@@ -1,0 +1,186 @@
+---
+/**
+ * Booking/contact form. Sends via the EmailJS REST API (same account as the old site),
+ * with a WhatsApp alternative that pre-fills the same details. No third-party SDK.
+ */
+import Icon from './Icon.astro';
+import { business } from '../lib/business';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const f = t.contatti.form;
+---
+<form id="booking-form" class="form" novalidate
+  data-service={business.emailjs.serviceId} data-template={business.emailjs.templateId} data-key={business.emailjs.publicKey}
+  data-wa={business.whatsapp} data-subject={f.subjectPrefix}
+  data-msg-sending={f.sending} data-msg-success={f.success} data-msg-error={f.error} data-msg-invalid={f.invalid}>
+  <p class="form-lead">{f.lead}</p>
+
+  <div class="row">
+    <div class="field">
+      <label for="f-name">{f.name} <span aria-hidden="true">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" />
+    </div>
+    <div class="field">
+      <label for="f-email">{f.email} <span aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="f-phone">{f.phone}</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-hint" />
+      <p id="f-phone-hint" class="hint">{f.phoneHint}</p>
+    </div>
+    <div class="field">
+      <label for="f-interest">{f.interest}</label>
+      <select id="f-interest" name="interest">
+        {f.interests.map((i) => <option value={i}>{i}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="row row--3">
+    <div class="field">
+      <label for="f-dates">{f.dates}</label>
+      <input id="f-dates" name="dates" type="text" placeholder={f.datesPlaceholder} />
+    </div>
+    <div class="field">
+      <label for="f-people">{f.people}</label>
+      <input id="f-people" name="people" type="number" min="1" max="50" inputmode="numeric" value="1" />
+    </div>
+    <div class="field">
+      <label for="f-level">{f.level}</label>
+      <select id="f-level" name="level">
+        {f.levels.map((l) => <option value={l}>{l}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="f-message">{f.message} <span aria-hidden="true">*</span></label>
+    <textarea id="f-message" name="message" rows="5" required aria-required="true" placeholder={f.messagePlaceholder}></textarea>
+  </div>
+
+  <div class="check">
+    <input id="f-privacy" name="privacy" type="checkbox" required aria-required="true" />
+    <label for="f-privacy">{f.privacy.split(f.privacyLink)[0]}<a href={path('privacy', locale)}>{f.privacyLink}</a>{f.privacy.split(f.privacyLink)[1]} <span aria-hidden="true">*</span></label>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn">{f.submit}<Icon name="arrow" /></button>
+    <button type="button" class="btn btn--wa" data-wa-send><Icon name="whatsapp" />{f.orWhatsapp}</button>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+  <noscript><p class="hint">{f.noscript}</p></noscript>
+</form>
+
+<script>
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+  if (form) {
+    const d = form.dataset;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+
+    // Pre-select the interest from ?interesse=… (links from course pages)
+    const wanted = new URLSearchParams(location.search).get('interesse');
+    if (wanted) {
+      const sel = form.elements.namedItem('interest') as HTMLSelectElement;
+      const opt = [...sel.options].find((o) => o.value.toLowerCase().includes(wanted.toLowerCase().replace(/^corso /, '')));
+      if (opt) sel.value = opt.value;
+    }
+
+    const summary = () => {
+      const lines = [`Interesse: ${val('interest')}`];
+      if (val('dates')) lines.push(`Date: ${val('dates')}`);
+      lines.push(`Persone: ${val('people') || '1'}`, `Livello: ${val('level')}`);
+      if (val('phone')) lines.push(`Telefono: ${val('phone')}`);
+      if (val('message')) lines.push('', val('message'));
+      return lines.join('\n');
+    };
+
+    const validate = () => {
+      let ok = true;
+      for (const name of ['name', 'email', 'message', 'privacy']) {
+        const el = form.elements.namedItem(name) as HTMLInputElement;
+        const valid = name === 'privacy' ? el.checked : name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : el.value.trim() !== '';
+        el.setAttribute('aria-invalid', String(!valid));
+        if (!valid && ok) { el.focus(); ok = false; }
+      }
+      return ok;
+    };
+
+    const show = (msg: string, kind: 'ok' | 'err' | '') => {
+      status.textContent = msg;
+      status.dataset.kind = kind;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return show(d.msgInvalid!, 'err');
+      submitBtn.disabled = true;
+      show(d.msgSending!, '');
+      const now = new Date();
+      try {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: d.service,
+            template_id: d.template,
+            user_id: d.key,
+            template_params: {
+              name: val('name'),
+              email: val('email'),
+              subject: `${d.subject}: ${val('interest')}`,
+              message: summary(),
+              time: now.toLocaleString('it-IT'),
+            },
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show(d.msgSuccess!, 'ok');
+      } catch {
+        show(d.msgError!, 'err');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    form.querySelector('[data-wa-send]')?.addEventListener('click', () => {
+      const text = `Ciao Menabreva! Sono ${val('name') || '…'}.\n${summary()}`;
+      window.open(`https://wa.me/${d.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  }
+</script>
+
+<style>
+  .form { display: grid; gap: 1.25rem; }
+  .form-lead { color: var(--ink-soft); font-size: 0.95rem; }
+  .row { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } .row--3 { grid-template-columns: 1.4fr 0.8fr 1.2fr; } }
+  .field { display: grid; gap: 0.4rem; align-content: start; }
+  label { font-weight: 600; font-size: 0.93rem; }
+  input:not([type='checkbox']), select, textarea {
+    width: 100%; min-height: 50px; padding: 0.75rem 0.9rem; border: 1.5px solid rgb(19 34 43 / 0.28); border-radius: var(--radius);
+    background: #fff; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea { resize: vertical; min-height: 140px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lake-600); box-shadow: 0 0 0 3px rgb(36 87 109 / 0.2); }
+  [aria-invalid='true'] { border-color: var(--sunset-600) !important; }
+  .hint { font-size: 0.85rem; color: var(--ink-soft); }
+  .check { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; }
+  .check input { width: 22px; height: 22px; margin-top: 0.1rem; accent-color: var(--sunset-600); }
+  .check label { font-weight: 400; }
+  .check [aria-invalid='true'] { outline: 2px solid var(--sunset-600); outline-offset: 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .status:empty { display: none; }
+  .status { padding: 0.9rem 1rem; border-radius: var(--radius); background: var(--breva-100); font-weight: 500; }
+  .status[data-kind='ok'] { background: #e1efe6; color: #17482e; }
+  .status[data-kind='err'] { background: #f8e4dc; color: var(--sunset-700); }
+</style>

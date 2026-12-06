@@ -1,0 +1,38 @@
+---
+/** Closing call-to-action band with every contact channel. */
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { images, type ImageKey } from '../lib/images';
+import { business, whatsappLink } from '../lib/business';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale; eyebrow?: string; title: string; text: string; image?: ImageKey; headingId?: string }
+const { locale, eyebrow, title, text, image = 'kiteControluce', headingId = 'cta-title' } = Astro.props;
+const t = getContent(locale);
+---
+<section class="cta on-dark" aria-labelledby={headingId}>
+  <div class="cta-bg media" aria-hidden="true">
+    <Img src={images[image]} alt="" sizes="100vw" widths={[640, 960, 1280, 1600]} />
+  </div>
+  <div class="wrap cta-inner">
+    {eyebrow && <p class="eyebrow reveal">{eyebrow}</p>}
+    <h2 id={headingId} class="reveal">{title}</h2>
+    <p class="cta-text reveal">{text}</p>
+    <div class="cta-actions reveal">
+      <a class="btn" href={`${path('contatti', locale)}#prenota`}>{t.ui.cta.bookLesson}</a>
+      <a class="btn btn--wa" href={whatsappLink(t.ui.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.ui.cta.whatsappLong}</a>
+      <a class="btn btn--ghost-light" href={business.phone.href}><Icon name="phone" />{business.phone.display}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(5rem, 12vw, 10rem); }
+  .cta-bg { position: absolute; inset: 0; z-index: -1; background: var(--lake-900); }
+  .cta-bg :global(img) { opacity: 0.62; }
+  .cta-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(11 38 51 / 0.92) 0%, rgb(11 38 51 / 0.7) 45%, rgb(11 38 51 / 0.25) 100%); }
+  .cta-inner { display: grid; gap: 1.5rem; justify-items: start; }
+  .cta h2 { max-width: 14ch; font-size: var(--step-5); }
+  .cta-text { max-width: 48ch; font-size: var(--step-1); color: rgb(247 244 237 / 0.85); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+</style>

@@ -1,0 +1,13 @@
+{
+  "name": "Menabreva – Scuola di kitesurf, Lago di Como",
+  "short_name": "Menabreva",
+  "lang": "it",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f4ed",
+  "theme_color": "#0b2633",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

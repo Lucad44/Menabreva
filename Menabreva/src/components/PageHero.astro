@@ -1,0 +1,55 @@
+---
+/** Inner-page hero: breadcrumbs, eyebrow, the page's single <h1>, lead and a large photo. */
+import Img from './Img.astro';
+import { images, type ImageKey } from '../lib/images';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  crumb: string;
+  image?: ImageKey;
+  imagePosition?: string;
+}
+const { locale, eyebrow, title, lead, crumb, image, imagePosition } = Astro.props;
+const t = getContent(locale);
+---
+<section class:list={['phero', { 'phero--img': image }]}>
+  <div class="wrap phero-grid">
+    <div class="phero-text">
+      <nav class="crumbs" aria-label={t.ui.breadcrumbLabel}>
+        <ol role="list">
+          <li><a href={path('home', locale)}>{t.ui.breadcrumbHome}</a></li>
+          <li aria-current="page">{crumb}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+    {image && (
+      <div class="phero-media media">
+        <Img src={images[image]} alt={t.alt[image]} priority sizes="(min-width: 1000px) 50vw, 100vw" position={imagePosition} />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .phero { padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); }
+  .phero-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: end; }
+  .phero h1 { max-width: 14ch; margin-bottom: 1.5rem; }
+  .phero .lead { max-width: 46ch; }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--ink-soft); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; opacity: 0.5; }
+  .crumbs a { text-decoration: none; padding-block: 0.4rem; display: inline-block; }
+  .crumbs a:hover { text-decoration: underline; }
+  .phero-media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  @media (min-width: 1000px) {
+    .phero--img .phero-grid { grid-template-columns: 1fr 1fr; }
+    .phero-media { aspect-ratio: 4 / 5; max-height: 78svh; }
+  }
+</style>

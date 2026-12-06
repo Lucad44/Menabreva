@@ -1,0 +1,45 @@
+---
+import Img from './Img.astro';
+import { images } from '../lib/images';
+import { getContent, path, type Locale } from '../i18n';
+import type { Course } from '../content/it/courses';
+
+interface Props { locale: Locale; course: Course; index: number; headingLevel?: 'h3' | 'h2' }
+const { locale, course: c, index, headingLevel = 'h3' } = Astro.props;
+const t = getContent(locale);
+const H = headingLevel;
+const price = typeof c.price === 'number' ? `${t.ui.priceFrom} € ${c.price}` : t.ui.pricePlaceholder;
+---
+<article class="ccard">
+  <a class="ccard-link" href={`${path('corsi', locale)}#${c.id}`}>
+    <div class="ccard-media media media--zoom">
+      <Img src={images[c.image]} alt={t.alt[c.image]} sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 82vw" widths={[360, 540, 720, 960]} position={c.imagePosition} />
+      <span class="ccard-num num">{String(index + 1).padStart(2, '0')}</span>
+    </div>
+    <div class="ccard-body">
+      <H class="ccard-title">{c.name}</H>
+      <p class="ccard-short">{c.short}</p>
+      <dl class="ccard-facts">
+        <div><dt>{t.ui.duration}</dt><dd>{c.duration}</dd></div>
+        <div><dt>{t.ui.price}</dt><dd>{price}</dd></div>
+      </dl>
+      <span class="link-arrow">{t.ui.cta.discover}<span class="sr-only">: {c.name}</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .ccard { height: 100%; }
+  .ccard-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--breva-50); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: border-color 0.3s; }
+  .ccard-link:hover { border-color: var(--ink); }
+  .ccard-media { aspect-ratio: 4 / 3.2; }
+  .ccard-num { position: absolute; top: 1rem; left: 1rem; background: var(--breva-50); color: var(--ink); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .ccard-body { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.4rem 1.4rem 1.6rem; flex: 1; }
+  .ccard-title { font-size: var(--step-2); }
+  .ccard-short { color: var(--ink-soft); }
+  .ccard-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; font-size: 0.93rem; border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: auto; }
+  .ccard-facts div { display: contents; }
+  .ccard-facts dt { color: var(--ink-soft); }
+  .ccard-facts dd { font-weight: 600; }
+  .ccard .link-arrow { align-self: flex-start; }
+</style>

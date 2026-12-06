@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { images } from '../lib/images';
+import { breadcrumbNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const c = t.cucina;
+const site = Astro.site!;
+const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: c.breadcrumb, path: path('cucina', locale) }])];
+---
+<Base locale={locale} page="cucina" title={c.seo.title} description={c.seo.description} ogImage={c.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumb={c.breadcrumb} image="grigliata" imagePosition="50% 65%" />
+
+  <section class="section on-paper-2" aria-labelledby="day-title">
+    <div class="wrap">
+      <h2 id="day-title" class="h2-sm">{c.day.title}</h2>
+      <ol role="list" class="day">
+        {c.day.items.map((d, i) => (
+          <li class="reveal" style={`--d:${i * 0.1}s`}>
+            <p class="day-time">{d.time}</p>
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="ph-note">{c.day.note}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lake-title">
+    <div class="wrap lake-grid">
+      <div class="media lake-media reveal"><Img src={images.lagoVilla} alt={t.alt.lagoVilla} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 720, 960, 1280, 1600]} /></div>
+      <div class="lake-text">
+        <p class="eyebrow">{c.lake.eyebrow}</p>
+        <h2 id="lake-title" class="h2-sm">{c.lake.title}</h2>
+        <p class="prose">{c.lake.text}</p>
+        <p class="ph-note">{c.lake.menu}</p>
+        <p class="ph-note">{c.diet}</p>
+        <a class="link-arrow" href={path('kiteHouse', locale)}>{t.home.stay.linkStay}</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} title={c.cta.title} text={c.cta.text} image="khRelax" />
+</Base>
+
+<style>
+  .day { display: grid; gap: 2rem; margin: 3rem 0 2rem; counter-reset: d; }
+  @media (min-width: 900px) { .day { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .day li { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .day-time { font-family: var(--f-display); font-style: italic; color: var(--sunset-700); font-size: var(--step-1); }
+  .day li > p:last-child { color: var(--ink-soft); }
+  .lake-grid { display: grid; gap: 3rem; align-items: center; }
+  .lake-media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  .lake-text { display: grid; gap: 1.1rem; justify-items: start; }
+  @media (min-width: 1000px) { .lake-grid { grid-template-columns: 1.1fr 0.9fr; gap: 5rem; } .lake-media { aspect-ratio: 5 / 4; } }
+</style>

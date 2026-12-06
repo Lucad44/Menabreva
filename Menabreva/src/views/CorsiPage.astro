@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getImage } from 'astro:assets';
+import { images } from '../lib/images';
+import { whatsappLink } from '../lib/business';
+import { breadcrumbNode, courseNodes } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const c = t.corsi;
+const site = Astro.site!;
+const pagePath = path('corsi', locale);
+const contact = path('contatti', locale);
+
+const courseImg: Record<string, string> = {};
+for (const course of t.courses) {
+  const img = await getImage({ src: images[course.image], width: 1200, format: 'jpg' });
+  courseImg[course.id] = new URL(img.src, site).href;
+}
+const schema = [
+  breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: c.breadcrumb, path: pagePath }]),
+  ...courseNodes(site, t.courses, pagePath, locale, (x) => courseImg[x.id]),
+];
+const priceText = (p: number | null) => (typeof p === 'number' ? `${t.ui.priceFrom} € ${p}` : t.ui.pricePlaceholder);
+---
+<Base locale={locale} page="corsi" title={c.seo.title} description={c.seo.description} ogImage={c.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumb={c.breadcrumb} image="lezione" imagePosition="50% 40%">
+    <nav class="jump" aria-label={c.compare.title}>
+      {t.courses.map((x) => <a href={`#${x.id}`}>{x.name.replace('Corso ', '')}</a>)}
+      <a href="#noleggio">{c.rental.title}</a>
+      <a href="#gruppi">{c.groups.eyebrow}</a>
+    </nav>
+  </PageHero>
+
+  <!-- Comparison -->
+  <section class="section section--tight on-paper-2" aria-labelledby="compare-title">
+    <div class="wrap">
+      <h2 id="compare-title" class="h2-sm">{c.compare.title}</h2>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table class="compare">
+          <caption class="sr-only">{c.compare.caption}</caption>
+          <thead><tr>{c.compare.cols.map((col) => <th scope="col">{col}</th>)}</tr></thead>
+          <tbody>
+            {t.courses.map((x) => (
+              <tr>
+                <th scope="row"><a href={`#${x.id}`}>{x.name}</a></th>
+                <td>{x.level}</td>
+                <td>{x.duration}</td>
+                <td>{priceText(x.price)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course details -->
+  {t.courses.map((x, i) => (
+    <section id={x.id} class:list={['section', 'course', { 'course--flip': i % 2 === 1 }]} aria-labelledby={`${x.id}-title`}>
+      <div class="wrap course-grid">
+        <div class="course-media media reveal">
+          <Img src={images[x.image]} alt={t.alt[x.image]} sizes="(min-width: 1000px) 45vw, 100vw" widths={[480, 720, 960, 1280]} position={x.imagePosition} />
+        </div>
+        <div class="course-body">
+          <p class="eyebrow"><span class="num">{String(i + 1).padStart(2, '0')}</span> {x.level}</p>
+          <h2 id={`${x.id}-title`} class="h2-sm">{x.name}</h2>
+          <p class="course-desc">{x.description}</p>
+          <dl class="course-facts">
+            <div><dt>{t.ui.duration}</dt><dd>{x.duration}</dd></div>
+            <div><dt>{t.ui.price}</dt><dd>{priceText(x.price)}</dd></div>
+          </dl>
+          <h3 class="mini">{c.forWhoLabel}</h3>
+          <p class="prose">{x.forWho}</p>
+          <h3 class="mini">{c.programTitle}</h3>
+          <ul class="checks">{x.program.map((p) => <li>{p}</li>)}</ul>
+          <h3 class="mini">{c.includedTitle}</h3>
+          <ul class="checks">{t.courseIncluded.map((p) => <li>{p}</li>)}</ul>
+          <div class="course-cta">
+            <a class="btn" href={`${contact}?interesse=${encodeURIComponent(x.name)}#prenota`}>{t.ui.cta.askAvailability}<span class="sr-only">: {x.name}</span></a>
+            <a class="btn btn--ghost" href={whatsappLink(`Ciao! Vorrei informazioni sul ${x.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.ui.cta.whatsapp}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- How it works -->
+  <section class="section on-dark" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">{c.how.eyebrow}</p>
+      <h2 id="how-title" class="h2-sm how-title">{c.how.title}</h2>
+      <ol role="list" class="steps">
+        {c.how.steps.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 0.1}s`}>
+            <span class="step-n">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Rental + groups -->
+  <section class="section" aria-label={`${c.rental.title}, ${c.groups.eyebrow}`}>
+    <div class="wrap duo">
+      <article id="noleggio" class="duo-item">
+        <div class="media duo-media reveal"><Img src={images.kiteWindsurf} alt={t.alt.kiteWindsurf} sizes="(min-width: 900px) 45vw, 100vw" widths={[480, 720, 960, 1200]} /></div>
+        <p class="eyebrow">{c.rental.eyebrow}</p>
+        <h2 class="h3">{c.rental.title}</h2>
+        <p class="prose">{c.rental.text}</p>
+        <p class="ph-note">{c.rental.placeholder}</p>
+        <a class="link-arrow" href={`${contact}?interesse=${encodeURIComponent('Noleggio attrezzatura')}#prenota`}>{t.ui.cta.askAvailability}</a>
+      </article>
+      <article id="gruppi" class="duo-item">
+        <div class="media duo-media reveal"><Img src={images.campGruppo} alt={t.alt.campGruppo} sizes="(min-width: 900px) 45vw, 100vw" widths={[480, 720, 860]} /></div>
+        <p class="eyebrow">{c.groups.eyebrow}</p>
+        <h2 class="h3">{c.groups.title}</h2>
+        <p class="prose">{c.groups.text}</p>
+        <p class="ph-note">{c.groups.placeholder}</p>
+        <a class="link-arrow" href={`${contact}?interesse=${encodeURIComponent('Gruppo di amici')}#prenota`}>{t.ui.cta.askAvailability}</a>
+      </article>
+    </div>
+    <div class="wrap teacher">
+      <p><strong>{c.instructor.title}</strong> {c.instructor.text}</p>
+      <a class="link-arrow" href={path('istruttore', locale)}>{c.instructor.link}</a>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} title={t.home.contact.title} text={t.home.contact.text} image="principiante" />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .jump a { padding: 0.55rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: background-color 0.2s, border-color 0.2s; }
+  .jump a:hover { border-color: var(--ink); background: var(--breva-100); }
+
+  .table-wrap { overflow-x: auto; margin-top: 2rem; }
+  .compare { width: 100%; min-width: 560px; text-align: left; font-size: 0.97rem; }
+  .compare th, .compare td { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare thead th { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .compare tbody th { font-family: var(--f-display); font-weight: 400; font-size: var(--step-1); }
+  .compare tbody th a { text-decoration: none; }
+  .compare tbody th a:hover { text-decoration: underline; }
+
+  .course-grid { display: grid; gap: 2.5rem; align-items: start; }
+  .course-media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  .course-body { display: grid; gap: 1rem; justify-items: start; }
+  .course-body .eyebrow { margin-bottom: 0; }
+  .course-desc { font-size: var(--step-1); line-height: 1.5; max-width: 46ch; }
+  .course-facts { display: flex; gap: 2.5rem; padding: 1rem 0; border-block: 1px solid var(--line); width: 100%; }
+  .course-facts dt { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .course-facts dd { font-family: var(--f-display); font-size: var(--step-1); }
+  .mini { font-family: var(--f-sans); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--sunset-700); margin-top: 0.75rem; }
+  .checks { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+  .checks li { position: relative; padding-left: 1.6rem; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.9rem; height: 1.5px; background: var(--sunset-600); }
+  .course-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .course + .course { padding-top: 0; }
+  @media (min-width: 1000px) {
+    .course-grid { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .course-media { position: sticky; top: calc(var(--header-h) + 2rem); aspect-ratio: 4 / 5; }
+    .course--flip .course-media { order: 2; }
+  }
+
+  .how-title { max-width: 16ch; }
+  .steps { display: grid; gap: 2rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .steps li { display: grid; gap: 0.75rem; align-content: start; border-top: 1px solid var(--line-light); padding-top: 1.25rem; }
+  .step-n { font-family: var(--f-display); font-size: var(--step-4); line-height: 1; color: var(--gold-300); }
+  .steps p { color: rgb(247 244 237 / 0.82); }
+
+  .duo { display: grid; gap: 4rem; }
+  @media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .duo-item { display: grid; gap: 1rem; justify-items: start; align-content: start; scroll-margin-top: 6rem; }
+  .duo-media { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius); margin-bottom: 1rem; }
+  .duo-item .eyebrow { margin-bottom: 0; }
+  .teacher { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 4rem; padding: 1.5rem 1.75rem; background: var(--breva-100); border-radius: var(--radius); }
+</style>

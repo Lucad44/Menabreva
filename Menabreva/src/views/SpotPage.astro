@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WindDiagram from '../components/WindDiagram.astro';
+import { images } from '../lib/images';
+import { business } from '../lib/business';
+import { breadcrumbNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const s = t.spot;
+const site = Astro.site!;
+const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: s.breadcrumb, path: path('spot', locale) }])];
+---
+<Base locale={locale} page="spot" title={s.seo.title} description={s.seo.description} ogImage={s.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumb={s.breadcrumb} image="kiteWindsurf" />
+
+  <section class="section section--tight" aria-labelledby="where-title">
+    <div class="wrap where">
+      <div>
+        <p class="eyebrow">{s.where.eyebrow}</p>
+        <h2 id="where-title" class="h2-sm">{s.where.title}</h2>
+      </div>
+      <div class="where-text">
+        <p class="prose">{s.where.text}</p>
+        <a class="link-arrow" href={business.mapsUrl} target="_blank" rel="noopener">{t.ui.footer.openMaps}<span class="sr-only"> {t.ui.externalLink}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark" aria-labelledby="wind-title">
+    <div class="wrap">
+      <p class="eyebrow">{s.wind.eyebrow}</p>
+      <h2 id="wind-title" class="h2-sm">{s.wind.title}</h2>
+      <div class="winds">
+        <div class="wind-card reveal">
+          <h3><span class="dot dot--b" aria-hidden="true"></span>{s.wind.breva.name}</h3>
+          <p>{s.wind.breva.text}</p>
+        </div>
+        <div class="wind-card reveal" style="--d:.1s">
+          <h3><span class="dot dot--t" aria-hidden="true"></span>{s.wind.tivano.name}</h3>
+          <p>{s.wind.tivano.text}</p>
+        </div>
+      </div>
+      <div class="diagram"><WindDiagram locale={locale} id="wind-spot" /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">{s.why.eyebrow}</p>
+          <h2 id="why-title" class="h2-sm">{s.why.title}</h2>
+        </div>
+      </div>
+      <ul role="list" class="why">
+        {s.why.items.map((w, i) => (
+          <li class="reveal" style={`--d:${(i % 2) * 0.08}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="wrap band media reveal">
+      <Img src={images.lagoMontagne} alt={t.alt.lagoMontagne} sizes="(min-width: 1320px) 1320px, 100vw" widths={[480, 720, 960, 1320, 1800]} />
+    </div>
+  </section>
+
+  <section class="section section--tight on-paper-2" aria-label={`${s.season.title}, ${s.travel.title}`}>
+    <div class="wrap info">
+      <div>
+        <h2 class="h3">{s.season.title}</h2>
+        <p class="prose">{s.season.text}</p>
+        <p class="ph-note">{s.season.placeholder}</p>
+      </div>
+      <div>
+        <h2 class="h3">{s.travel.title}</h2>
+        <p class="prose">{s.travel.text}</p>
+        <p class="ph-note">{s.travel.placeholder}</p>
+        <a class="link-arrow" href={business.directionsUrl} target="_blank" rel="noopener">{t.contatti.map.directions}<span class="sr-only"> {t.ui.externalLink}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} title={t.home.contact.title} text={t.home.contact.text} image="kiteBorgo" />
+</Base>
+
+<style>
+  .where { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .where { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; } }
+  .where-text { display: grid; gap: 1rem; justify-items: start; }
+  .winds { display: grid; gap: 2rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .winds { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .wind-card { border-top: 1px solid var(--line-light); padding-top: 1.25rem; display: grid; gap: 0.75rem; }
+  .wind-card h3 { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-3); }
+  .wind-card p { color: rgb(247 244 237 / 0.82); max-width: 54ch; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .dot--b { background: var(--gold-300); }
+  .dot--t { background: #9cc0cc; }
+  .diagram { margin-top: clamp(3rem, 7vw, 5rem); max-width: 980px; }
+  .why { display: grid; gap: 2.5rem 3rem; }
+  @media (min-width: 800px) { .why { grid-template-columns: 1fr 1fr; } }
+  .why li { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .why p { color: var(--ink-soft); max-width: 50ch; }
+  .band { margin-top: clamp(3rem, 8vw, 6rem); aspect-ratio: 16 / 9; border-radius: var(--radius); }
+  @media (min-width: 800px) { .band { aspect-ratio: 21 / 8; } }
+  .info { display: grid; gap: 3rem; }
+  .info > div { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+  @media (min-width: 900px) { .info { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+</style>

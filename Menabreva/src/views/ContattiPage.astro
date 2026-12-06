@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { business, whatsappLink } from '../lib/business';
+import { breadcrumbNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const c = t.contatti;
+const site = Astro.site!;
+const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: c.breadcrumb, path: path('contatti', locale) }])];
+---
+<Base locale={locale} page="contatti" title={c.seo.title} description={c.seo.description} ogImage={c.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumb={c.breadcrumb}>
+    <ul role="list" class="channels">
+      <li>
+        <a class="channel channel--wa" href={whatsappLink(t.ui.whatsappText)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          <span><strong>{c.channels.whatsapp.title}</strong><span>{c.channels.whatsapp.text}</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="channel" href={business.phone.href}>
+          <Icon name="phone" />
+          <span><strong>{c.channels.phone.value}</strong><span>{c.channels.phone.text}</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="channel" href={`mailto:${business.email}`}>
+          <Icon name="mail" />
+          <span><strong>{c.channels.email.value}</strong><span>{c.channels.email.text}</span></span>
+        </a>
+      </li>
+    </ul>
+  </PageHero>
+
+  <section id="prenota" class="section on-paper-2" aria-labelledby="form-title">
+    <div class="wrap form-grid">
+      <div class="form-head">
+        <h2 id="form-title" class="h2-sm">{c.form.title}</h2>
+        <div class="where">
+          <h3 class="mini"><Icon name="pin" />{c.map.title}</h3>
+          <address>{c.map.address}</address>
+          <p class="muted">{c.map.parking}</p>
+          <h3 class="mini"><Icon name="clock" />{c.map.hoursTitle}</h3>
+          <p>{c.map.hours}</p>
+        </div>
+      </div>
+      <div class="form-card"><ContactForm locale={locale} /></div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="map-title">
+    <div class="wrap">
+      <h2 id="map-title" class="h2-sm">{c.map.title}</h2>
+      <div class="map" data-map={business.osmEmbed} data-map-title={c.map.iframeTitle}>
+        <div class="map-ph">
+          <p class="map-addr display">{c.map.address}</p>
+          <button type="button" class="btn btn--light" data-map-load>{c.map.load}</button>
+          <p class="map-note">{c.map.loadNote}</p>
+        </div>
+      </div>
+      <div class="map-links">
+        <a class="link-arrow" href={business.mapsUrl} target="_blank" rel="noopener">{c.map.openMaps}<span class="sr-only"> {t.ui.externalLink}</span></a>
+        <a class="link-arrow" href={business.directionsUrl} target="_blank" rel="noopener">{c.map.directions}<span class="sr-only"> {t.ui.externalLink}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Load the OpenStreetMap iframe only on request (privacy + performance)
+  const map = document.querySelector<HTMLElement>('[data-map]');
+  map?.querySelector('[data-map-load]')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = map.dataset.map!;
+    f.title = map.dataset.mapTitle!;
+    f.loading = 'lazy';
+    f.setAttribute('allowfullscreen', '');
+    map.replaceChildren(f);
+    f.focus();
+  });
+</script>
+
+<style>
+  .channels { display: grid; gap: 0.75rem; margin-top: 2rem; max-width: 560px; }
+  .channel { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
+  .channel:hover { border-color: var(--ink); background: var(--breva-100); }
+  .channel :global(svg) { width: 26px; height: 26px; flex: none; }
+  .channel > span { display: grid; }
+  .channel strong { font-size: 1.05rem; }
+  .channel > span > span { font-size: 0.9rem; color: var(--ink-soft); }
+  .channel--wa :global(svg) { color: #1f7a4d; }
+  .form-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 1000px) { .form-grid { grid-template-columns: 0.7fr 1.3fr; gap: 5rem; } }
+  .form-head { display: grid; gap: 2rem; align-content: start; }
+  .where { display: grid; gap: 0.5rem; }
+  .where address { font-style: normal; }
+  .mini { display: flex; align-items: center; gap: 0.5rem; font-family: var(--f-sans); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--sunset-700); margin-top: 1rem; }
+  .mini :global(svg) { width: 18px; height: 18px; }
+  .muted { color: var(--ink-soft); }
+  .form-card { background: var(--breva-50); padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius); }
+  .map { margin-top: 2rem; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--lake-900); color: var(--breva-50); }
+  @media (min-width: 800px) { .map { aspect-ratio: 21 / 9; } }
+  .map :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .map-ph { height: 100%; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; padding: 2rem;
+    background: radial-gradient(circle at 30% 30%, rgb(111 155 171 / 0.25), transparent 60%), repeating-linear-gradient(135deg, rgb(247 244 237 / 0.04) 0 2px, transparent 2px 18px); }
+  .map-addr { font-size: var(--step-2); }
+  .map-note { font-size: 0.85rem; color: rgb(247 244 237 / 0.7); }
+  .map-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; }
+</style>

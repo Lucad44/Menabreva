@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getImage } from 'astro:assets';
+import { images } from '../lib/images';
+import { breadcrumbNode, lodgingNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const k = t.kiteHouse;
+const site = Astro.site!;
+const pagePath = path('kiteHouse', locale);
+const gallery = ['khLetti', 'khRelax'] as const;
+const schemaImgs = ['khIngresso', 'khLetti', 'khRelax'] as const;
+const imgUrls = await Promise.all(schemaImgs.map(async (g) => new URL((await getImage({ src: images[g], width: 1024, format: 'jpg' })).src, site).href));
+const schema = [
+  breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: k.breadcrumb, path: pagePath }]),
+  lodgingNode(site, { image: imgUrls, description: k.seo.description, url: new URL(pagePath, site).href }),
+];
+---
+<Base locale={locale} page="kiteHouse" title={k.seo.title} description={k.seo.description} ogImage={k.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={k.hero.eyebrow} title={k.hero.title} lead={k.hero.lead} crumb={k.breadcrumb} image="khIngresso" />
+
+  <section class="section section--tight" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <h2 id="gallery-title" class="sr-only">{k.gallery.title}</h2>
+      <div class="gallery">
+        {gallery.map((g, i) => (
+          <figure class:list={['g', `g${i}`, 'reveal']} style={`--d:${i * 0.1}s`}>
+            <div class="media media--zoom"><Img src={images[g]} alt={t.alt[g]} sizes="(min-width: 900px) 50vw, 100vw" widths={[480, 720, 1024]} /></div>
+            <figcaption>{k.gallery.captions[g]}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-paper-2" aria-labelledby="feat-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{k.features.eyebrow}</p>
+        <h2 id="feat-title" class="h2-sm feat-title">{k.features.title}</h2>
+      </div>
+      <ul role="list" class="feats">
+        {k.features.items.map((f, i) => (
+          <li class="reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="practical-title">
+    <div class="wrap practical-grid">
+      <div>
+        <h2 id="practical-title" class="h2-sm">{k.practical.title}</h2>
+        <dl class="facts">
+          {k.practical.items.map((it) => (
+            <div><dt>{it.label}</dt><dd>{it.value}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <aside class="food-card">
+        <div class="media food-media"><Img src={images.grigliata} alt={t.alt.grigliata} sizes="(min-width: 900px) 35vw, 100vw" widths={[480, 720, 960]} /></div>
+        <h2 class="h3">{k.food.title}</h2>
+        <p>{k.food.text}</p>
+        <a class="link-arrow" href={path('cucina', locale)}>{k.food.link}</a>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} title={k.cta.title} text={k.cta.text} image="lagoVilla" />
+</Base>
+
+<style>
+  .gallery { display: grid; gap: 1rem; }
+  .gallery figure { margin: 0; }
+  .gallery .media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  @media (min-width: 700px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .feat-title { max-width: 20ch; }
+  .feats { display: grid; gap: 2.5rem 2rem; }
+  @media (min-width: 640px) { .feats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+  .feats li { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .feats p { color: var(--ink-soft); }
+  .practical-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .practical-grid { grid-template-columns: 1.3fr 0.9fr; gap: 5rem; align-items: start; } }
+  .facts { margin-top: 2rem; border-top: 1px solid var(--line); }
+  .facts div { display: grid; gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 640px) { .facts div { grid-template-columns: 14rem 1fr; } }
+  .facts dt { color: var(--ink-soft); }
+  .facts dd { font-weight: 500; }
+  .food-card { display: grid; gap: 1rem; justify-items: start; padding: 1.25rem 1.25rem 1.75rem; background: var(--breva-100); border-radius: var(--radius); }
+  .food-media { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  .food-card p { color: var(--ink-soft); }
+</style>

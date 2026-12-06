@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import { images } from '../lib/images';
+import { breadcrumbNode } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const c = t.camp;
+const site = Astro.site!;
+const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: c.breadcrumb, path: path('camp', locale) }])];
+const gallery = ['campTurchese', 'campSaltoTramonto', 'campVele', 'campSalto', 'campGruppo'] as const;
+---
+<Base locale={locale} page="camp" title={c.seo.title} description={c.seo.description} ogImage={c.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumb={c.breadcrumb} image="campTramonto" />
+
+  <section class="section section--tight on-dark" aria-labelledby="next-title">
+    <div class="wrap next">
+      <div>
+        <p class="eyebrow">{c.next.eyebrow}</p>
+        <h2 id="next-title" class="h2-sm">{c.next.title}</h2>
+      </div>
+      <div class="next-body">
+        <p class="next-ph">{c.next.text}</p>
+        <a class="btn" href={`${path('contatti', locale)}?interesse=${encodeURIComponent('Kite camp')}#prenota`}>{c.next.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="inc-title">
+    <div class="wrap">
+      <p class="eyebrow">{c.included.eyebrow}</p>
+      <h2 id="inc-title" class="h2-sm inc-title">{c.included.title}</h2>
+      <ul role="list" class="inc">
+        {c.included.items.map((it, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{it.title}</h3><p>{it.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-paper-2" aria-labelledby="past-title">
+    <div class="wrap past">
+      <div class="past-text">
+        <p class="eyebrow">{c.past.eyebrow}</p>
+        <h2 id="past-title" class="h2-sm">{c.past.title}</h2>
+        <div class="prose">{c.past.text.map((p) => <p>{p}</p>)}</div>
+        <dl class="facts">{c.past.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+      </div>
+      <div class="pgal">
+        {gallery.map((g, i) => (
+          <figure class:list={['pg', `pg${i}`, 'reveal']} style={`--d:${(i % 3) * 0.08}s`}>
+            <div class="media media--zoom"><Img src={images[g]} alt={t.alt[g]} sizes={i === 0 ? '(min-width: 1000px) 45vw, 100vw' : '(min-width: 1000px) 22vw, 50vw'} widths={[300, 480, 720, 960]} /></div>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .next { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .next { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; } }
+  .next-body { display: grid; gap: 1.5rem; justify-items: start; }
+  .next-ph { color: var(--gold-300); }
+  .inc-title { max-width: 18ch; }
+  .inc { display: grid; gap: 2.5rem 2rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .inc { grid-template-columns: repeat(3, 1fr); } }
+  .inc li { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .inc p { color: var(--ink-soft); }
+  .past { display: grid; gap: 3rem; }
+  @media (min-width: 1000px) { .past { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } }
+  .past-text { display: grid; gap: 1.25rem; align-content: start; }
+  .facts { border-top: 1px solid var(--line); margin-top: 1rem; }
+  .facts div { display: grid; gap: 0.2rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .pgal { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+  .pgal figure { margin: 0; }
+  .pgal .media { aspect-ratio: 1; border-radius: var(--radius); }
+  .pg0 { grid-column: 1 / -1; }
+  .pg0 .media { aspect-ratio: 16 / 9; }
+  .pg4 { grid-column: 1 / -1; }
+  .pg4 .media { aspect-ratio: 21 / 9; }
+</style>

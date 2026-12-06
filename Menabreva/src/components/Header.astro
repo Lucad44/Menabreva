@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { images } from '../lib/images';
+import { business, whatsappLink } from '../lib/business';
+import { getContent, path, type Locale, type RouteKey } from '../i18n';
+
+interface Props { locale: Locale; current: RouteKey | null }
+const { locale, current } = Astro.props;
+const t = getContent(locale);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={path('home', locale)} aria-label={t.ui.homeLabel}>
+      <Image src={images.logo} alt="" width={44} height={44} densities={[1, 2]} loading="eager" class="brand-logo" />
+      <span class="brand-text">
+        <span class="brand-name">Menabreva</span>
+        <span class="brand-tag">{t.ui.brandTagline}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principale">
+      <ul role="list">
+        {t.ui.nav.map((n) => (
+          <li><a href={path(n.key, locale)} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="phone" href={business.phone.href}><Icon name="phone" />{business.phone.display}</a>
+      <a class="btn book" href={`${path('contatti', locale)}#prenota`}>{t.ui.cta.book}</a>
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <Icon name="menu" />
+        <span class="sr-only">{t.ui.menu.open}</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="menu" class="menu" aria-label={t.ui.menu.title}>
+    <div class="menu-top">
+      <span class="brand-name">Menabreva</span>
+      <button class="menu-close" type="button" data-menu-close>
+        <Icon name="close" />
+        <span class="sr-only">{t.ui.menu.close}</span>
+      </button>
+    </div>
+    <nav aria-label="Menu mobile">
+      <ol role="list" class="menu-list">
+        <li><a href={path('home', locale)} aria-current={current === 'home' ? 'page' : undefined}><span class="num">00</span>Home</a></li>
+        {t.ui.nav.map((n, i) => (
+          <li><a href={path(n.key, locale)} aria-current={current === n.key ? 'page' : undefined}><span class="num">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>
+        ))}
+        <li><a href={path('istruttore', locale)} aria-current={current === 'istruttore' ? 'page' : undefined}><span class="num">{String(t.ui.nav.length + 1).padStart(2, '0')}</span>{t.ui.footer.extraLinks[0].label}</a></li>
+      </ol>
+    </nav>
+    <div class="menu-cta">
+      <a class="btn" href={`${path('contatti', locale)}#prenota`}>{t.ui.cta.bookLesson}</a>
+      <a class="btn btn--ghost-light" href={whatsappLink(t.ui.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.ui.cta.whatsappLong}</a>
+    </div>
+  </dialog>
+</header>
+
+<style>
+  .site-header { position: relative; z-index: 40; background: var(--breva-50); border-bottom: 1px solid var(--line); }
+  @media (min-width: 1100px) {
+    .site-header { position: sticky; top: 0; background: rgb(247 244 237 / 0.92); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: var(--header-h); }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .brand-logo { width: 44px; height: 44px; }
+  .brand-text { display: grid; line-height: 1.05; }
+  .brand-name { font-family: var(--f-display); font-size: 1.35rem; letter-spacing: -0.01em; }
+  .brand-tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .nav { display: none; }
+  .nav ul { display: flex; gap: clamp(0.9rem, 1.6vw, 1.75rem); }
+  .nav a { position: relative; text-decoration: none; font-weight: 500; font-size: 0.97rem; padding-block: 0.5rem; }
+  .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.15rem; height: 1.5px; background: var(--sunset-600); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+  .nav a:hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
+
+  .actions { display: flex; align-items: center; gap: 0.75rem; }
+  .phone { display: none; align-items: center; gap: 0.45rem; font-weight: 500; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+  .phone :global(svg) { width: 18px; height: 18px; }
+  .book { display: none; min-height: 44px; padding: 0.55rem 1.2rem; }
+  .menu-btn, .menu-close {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px;
+    background: transparent; border: 1.5px solid var(--line); color: inherit;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .menu-btn:hover { border-color: var(--ink); }
+
+  @media (min-width: 640px) { .book { display: inline-flex; } }
+  @media (min-width: 1100px) {
+    .nav { display: block; }
+    .menu-btn { display: none; }
+  }
+  @media (min-width: 1380px) { .phone { display: inline-flex; } }
+
+  /* Mobile menu (native <dialog>: focus trap + Esc for free) */
+  .menu {
+    width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 1rem var(--gutter) 2rem;
+    border: 0; background: var(--lake-900); color: var(--breva-50);
+    display: none; flex-direction: column; gap: 1.5rem; overflow-y: auto;
+  }
+  .menu[open] { display: flex; }
+  .menu::backdrop { background: rgb(6 25 35 / 0.6); }
+  .menu-top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+  .menu-close { border-color: var(--line-light); }
+  .menu-list { display: grid; gap: 0.1rem; margin-top: 0.5rem; }
+  .menu-list a {
+    display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0; text-decoration: none;
+    font-family: var(--f-display); font-size: clamp(1.8rem, 8vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .menu-list a[aria-current='page'] { color: var(--gold-300); }
+  .menu-list .num { color: var(--gold-300); min-width: 1.8rem; }
+  .menu-cta { display: grid; gap: 0.75rem; margin-top: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] { animation: menu-in 0.4s var(--ease); }
+    @keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+  }
+</style>

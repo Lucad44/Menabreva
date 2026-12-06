@@ -1,0 +1,39 @@
+---
+/** Sticky contact bar on phones: WhatsApp, call, book — always one tap away. */
+import Icon from './Icon.astro';
+import { business, whatsappLink } from '../lib/business';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+---
+<nav class="mbar" aria-label={t.ui.mobileBar.label}>
+  <a href={whatsappLink(t.ui.whatsappText)} target="_blank" rel="noopener" class="wa"><Icon name="whatsapp" /><span>{t.ui.cta.whatsapp}</span></a>
+  <a href={business.phone.href}><Icon name="phone" /><span>{t.ui.cta.call}</span></a>
+  <a href={`${path('contatti', locale)}#prenota`} class="book"><span>{t.ui.cta.book}</span><Icon name="arrow" /></a>
+</nav>
+
+<style>
+  .mbar {
+    position: fixed; inset: auto 0 0 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 1px;
+    background: var(--line-light);
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--lake-950);
+    box-shadow: 0 -8px 24px rgb(6 25 35 / 0.18);
+  }
+  .mbar a {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 60px; background: var(--lake-900); color: var(--breva-50);
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  }
+  .mbar a:active { background: var(--lake-800); }
+  .mbar .book { background: var(--sunset-600); color: #fff; }
+  .mbar .book:active { background: var(--sunset-700); }
+  .mbar :global(svg) { width: 20px; height: 20px; }
+  .mbar .wa :global(svg) { color: #5fd38d; }
+  @media (min-width: 900px) { .mbar { display: none; } }
+  :global(:root) { --bar-h: calc(60px + env(safe-area-inset-bottom)); }
+  @media (min-width: 900px) { :global(:root) { --bar-h: 0px; } }
+</style>

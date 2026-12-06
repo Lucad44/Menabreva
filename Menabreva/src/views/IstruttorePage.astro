@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../lib/images';
+import { breadcrumbNode, ids } from '../lib/schema';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const p = t.istruttore;
+const site = Astro.site!;
+const pagePath = path('istruttore', locale);
+const pdf = '/downloads/guida-istruttore-kitesurf-msp-italia.pdf';
+const schema = [
+  breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: p.breadcrumb, path: pagePath }]),
+  {
+    '@type': 'Course',
+    name: p.hero.title,
+    description: p.seo.description,
+    url: new URL(pagePath, site).href,
+    provider: { '@id': ids(site).business },
+    inLanguage: 'it-IT',
+    educationalCredentialAwarded: 'Qualifica di istruttore di kitesurf MSP Italia',
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Onsite', courseWorkload: 'PT64H', location: { '@id': ids(site).business } },
+  },
+];
+---
+<Base locale={locale} page="istruttore" title={p.seo.title} description={p.seo.description} ogImage={p.seo.ogImage} schema={schema}>
+  <PageHero locale={locale} eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} crumb={p.breadcrumb} image="istruttoreRadio" />
+
+  <section class="section on-paper-2" aria-labelledby="why-title">
+    <div class="wrap">
+      <p class="eyebrow">{p.why.eyebrow}</p>
+      <h2 id="why-title" class="h2-sm">{p.why.title}</h2>
+      <ul role="list" class="cols3">
+        {p.why.items.map((w, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{w.title}</h3><p>{w.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mod-title">
+    <div class="wrap mod-grid">
+      <div class="mod-head">
+        <p class="eyebrow">{p.modules.eyebrow}</p>
+        <h2 id="mod-title" class="h2-sm">{p.modules.title}</h2>
+        <figure class="diploma reveal">
+          <Img src={images.diploma} alt={t.alt.diploma} sizes="(min-width: 1000px) 300px, 60vw" widths={[300, 436]} />
+        </figure>
+      </div>
+      <ol role="list" class="modules">
+        {p.modules.items.map((m, i) => (
+          <li class="reveal">
+            <span class="mod-n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{m.title}</h3><p>{m.text}</p></div>
+            <span class="mod-h">{m.hours}</span>
+          </li>
+        ))}
+        <li class="total"><span></span><strong>{p.modules.totalLabel}</strong><span class="mod-h">{p.modules.total}</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-paper-2" aria-labelledby="req-title">
+    <div class="wrap">
+      <p class="eyebrow">{p.requirements.eyebrow}</p>
+      <h2 id="req-title" class="h2-sm">{p.requirements.title}</h2>
+      <div class="cols3">
+        {p.requirements.groups.map((g) => (
+          <div class="req reveal"><h3>{g.title}</h3><ul>{g.items.map((it) => <li>{it}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="det-title">
+    <div class="wrap det-grid">
+      <div>
+        <h2 id="det-title" class="h2-sm">{p.details.title}</h2>
+        <dl class="facts">{p.details.items.map((d) => <div><dt>{d.label}</dt><dd>{d.value}</dd></div>)}</dl>
+      </div>
+      <aside class="guide on-dark">
+        <h2 class="h3">{p.guide.title}</h2>
+        <p>{p.guide.text}</p>
+        <a class="btn btn--light" href={pdf} download><Icon name="download" />{p.guide.button}</a>
+        <a class="btn btn--ghost-light" href={`${path('contatti', locale)}?interesse=${encodeURIComponent('Corso istruttori MSP')}#prenota`}>{p.guide.ask}</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols3 { display: grid; gap: 2.5rem 2rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .cols3 { grid-template-columns: repeat(3, 1fr); } }
+  .cols3 > li, .req { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+  .cols3 p { color: var(--ink-soft); }
+  .req ul { padding-left: 1.1rem; display: grid; gap: 0.35rem; color: var(--ink-soft); }
+  .mod-grid { display: grid; gap: 3rem; }
+  @media (min-width: 1000px) { .mod-grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } }
+  .mod-head { display: grid; gap: 1rem; align-content: start; }
+  .diploma { margin: 2rem 0 0; max-width: 300px; transform: rotate(-2deg); filter: drop-shadow(0 18px 30px rgb(19 34 43 / 0.2)); }
+  .modules { border-top: 1px solid var(--ink); }
+  .modules li { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .modules p { color: var(--ink-soft); margin-top: 0.4rem; }
+  .mod-n { font-family: var(--f-display); color: var(--sunset-700); }
+  .mod-h { font-family: var(--f-display); font-size: var(--step-1); white-space: nowrap; }
+  .total { border-bottom: 0 !important; }
+  .total strong { font-weight: 600; }
+  .det-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .det-grid { grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: start; } }
+  .facts { margin-top: 2rem; border-top: 1px solid var(--line); }
+  .facts div { display: grid; gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 640px) { .facts div { grid-template-columns: 12rem 1fr; } }
+  .facts dt { color: var(--ink-soft); }
+  .guide { display: grid; gap: 1rem; justify-items: start; padding: 2rem; border-radius: var(--radius); }
+  .guide p { color: rgb(247 244 237 / 0.82); }
+</style>

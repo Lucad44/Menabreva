@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { images } from '../lib/images';
+import { business, whatsappLink } from '../lib/business';
+import { getContent, path, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getContent(locale);
+const f = t.ui.footer;
+const a = business.address;
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="claim">
+      <p class="claim-title display">{f.claim}</p>
+      <p class="claim-sub">{f.claimSub}</p>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h2 class="col-title">{f.contactsTitle}</h2>
+        <ul role="list" class="list">
+          <li><a href={business.phone.href}><Icon name="phone" />{business.phone.display}</a></li>
+          <li><a href={whatsappLink(t.ui.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a></li>
+          <li><a href={`mailto:${business.email}`}><Icon name="mail" />{business.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="col-title">{f.whereTitle}</h2>
+        <address>
+          {a.street}<br />{a.postalCode} {a.locality} ({a.province})<br />Lago di Como, Italia
+        </address>
+        <a class="small-link" href={business.mapsUrl} target="_blank" rel="noopener">{f.openMaps}<span class="sr-only"> {t.ui.externalLink}</span></a>
+        <h2 class="col-title col-title--spaced">{f.hoursTitle}</h2>
+        <p>{f.hoursText}<br /><span class="muted">{f.hoursNote}</span></p>
+      </div>
+      <div>
+        <h2 class="col-title">{f.exploreTitle}</h2>
+        <ul role="list" class="list list--plain">
+          {t.ui.nav.map((n) => <li><a href={path(n.key, locale)}>{n.label}</a></li>)}
+          {f.extraLinks.map((n) => <li><a href={path(n.key, locale)}>{n.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="col-title">{f.followTitle}</h2>
+        <ul role="list" class="list">
+          <li><a href={business.social.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" />Instagram<span class="sr-only"> {t.ui.externalLink}</span></a></li>
+          <li><a href={business.social.facebook.url} target="_blank" rel="noopener"><Icon name="facebook" />Facebook<span class="sr-only"> {t.ui.externalLink}</span></a></li>
+        </ul>
+        <h2 class="col-title col-title--spaced">{f.partnerTitle}</h2>
+        <div class="partner">
+          <Img src={images.systech} alt={t.alt.systech} widths={[200, 400]} sizes="200px" />
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>© {year} {business.fullName}. {f.rights}</p>
+      <p class="muted">{business.legalName}</p>
+      <p class="muted">{f.language}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: clamp(3.5rem, 8vw, 6rem) 2rem; background: var(--lake-950); }
+  .claim { display: grid; gap: 1.25rem; grid-template-columns: 1fr; align-items: end; padding-bottom: clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--line-light); }
+  .claim-title { font-size: var(--step-4); line-height: 0.95; letter-spacing: -0.03em; }
+  .claim-sub { max-width: 46ch; color: rgb(247 244 237 / 0.78); }
+  @media (min-width: 900px) { .claim { grid-template-columns: 1fr auto; gap: 3rem; } }
+  .cols { display: grid; gap: 2.5rem; padding-block: 3rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .cols { grid-template-columns: repeat(4, 1fr); } }
+  .col-title { font-family: var(--f-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); margin-bottom: 1rem; }
+  .col-title--spaced { margin-top: 2rem; }
+  .list { display: grid; gap: 0.35rem; }
+  .list a { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; padding-block: 0.3rem; min-height: 32px; }
+  .list a:hover, .small-link:hover { color: var(--gold-300); }
+  .list :global(svg) { width: 18px; height: 18px; opacity: 0.85; }
+  address { font-style: normal; }
+  .small-link { display: inline-block; margin-top: 0.5rem; font-size: 0.92rem; padding-block: 0.3rem; }
+  .muted { color: rgb(247 244 237 / 0.72); font-size: 0.92rem; }
+  .partner { background: #fff; border-radius: var(--radius); padding: 0.75rem 1rem; width: 200px; }
+  .partner :global(img) { width: 100%; height: auto; }
+  .bottom { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; padding-top: 1.5rem; border-top: 1px solid var(--line-light); font-size: 0.88rem; }
+</style>
