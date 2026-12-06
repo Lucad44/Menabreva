@@ -49,11 +49,11 @@ export const spot = {
   season: {
     title: 'Quando venire',
     text: 'La Breva è più regolare dalla primavera alla fine dell’estate, nelle giornate di sole e di alta pressione.',
-    placeholder: '[[STAGIONE DI APERTURA DELLA SCUOLA (MESI) DA CONFERMARE]]',
+    note: 'Hai già delle date in mente? Scrivici prima di partire: ti diciamo come si presenta il vento in quel periodo.',
   },
   travel: {
     title: 'Come arrivare',
     text: 'Imposta il navigatore su Via Azzurri d’Italia 1, 23824 Dorio (LC). Davanti alla struttura c’è il parcheggio gratuito.',
-    placeholder: '[[INDICAZIONI IN TRENO E TEMPI DI VIAGGIO DA MILANO / SVIZZERA / GERMANIA DA CONFERMARE]]',
+    note: 'In treno: Dorio ha la sua stazione sulla linea Trenord Lecco–Colico–Sondrio. Da Lecco ci vogliono circa 50 minuti, da Colico circa un quarto d’ora; da Milano si arriva con un cambio a Lecco o a Colico.',
   },
 };

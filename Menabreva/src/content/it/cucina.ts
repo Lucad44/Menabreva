@@ -18,15 +18,15 @@ export const cucina = {
       { time: 'Giorno', title: 'Cucina attrezzata', text: 'Vuoi fare da te? La cucina della Kite House è a tua disposizione.' },
       { time: 'Sera', title: 'Cena con ingredienti locali', text: 'Cucina locale e internazionale, con ingredienti freschi. E quando capita, la griglia accesa con vista lago.' },
     ],
-    note: '[[ORARI PASTI, PASTI INCLUSI O A PARTE, PREZZI DA CONFERMARE]]',
+    note: 'Orari e formule dei pasti dipendono dal soggiorno e dal gruppo: te li confermiamo quando prenoti.',
   },
   lake: {
     eyebrow: 'Il Lario a tavola',
     title: 'Il lago ha una cucina tutta sua.',
     text: 'Il pesce di lago come il lavarello e il persico, i missoltini essiccati al sole, la polenta, i formaggi delle valli e, a due passi, i vini della Valtellina. Quando vieni a trovarci, assaggiare il territorio fa parte del viaggio.',
-    menu: '[[PIATTI TIPICI CHE PREPARATE / MENU TIPO DA INSERIRE]]',
+    menu: 'In cucina seguiamo la stagione e quello che offre il territorio.',
   },
-  diet: '[[OPZIONI VEGETARIANE / ALLERGIE: DA CONFERMARE]]',
+  diet: 'Vegetariano, intolleranze o allergie? Diccelo quando prenoti.',
   cta: {
     title: 'Fame di vento?',
     text: 'Chiedici come funzionano i pasti durante il tuo soggiorno.',

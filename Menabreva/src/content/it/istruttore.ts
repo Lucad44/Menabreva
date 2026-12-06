@@ -44,9 +44,9 @@ export const istruttore = {
   details: {
     title: 'Date e costi',
     items: [
-      { label: 'Prossime date', value: '[[DATE PROSSIMO CORSO ISTRUTTORI DA CONFERMARE]]' },
-      { label: 'Quota di partecipazione', value: '[[PREZZO CORSO ISTRUTTORI DA CONFERMARE]]' },
-      { label: 'Dove', value: 'Dorio, Lago di Como [[SEDE TEORIA / PRATICA DA CONFERMARE]]' },
+      { label: 'Prossime date', value: 'Su richiesta: scrivici per sapere quando parte la prossima sessione' },
+      { label: 'Quota di partecipazione', value: 'Su richiesta' },
+      { label: 'Dove', value: 'Dorio, Lago di Como' },
     ],
   },
   guide: {

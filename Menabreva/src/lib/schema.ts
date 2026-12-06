@@ -5,7 +5,6 @@ import type { Course } from '../content/it/courses';
 import type { FaqItem } from '../content/it/faq';
 
 const abs = (site: URL, p: string) => new URL(p, site).href;
-const isPlaceholder = (v: string) => v.includes('[[');
 
 export const ids = (site: URL) => ({
   business: abs(site, '/#scuola'),
@@ -50,7 +49,6 @@ export function businessNode(site: URL, opts: { image: string; logo: string; des
     ],
     sameAs: [business.social.instagram.url, business.social.facebook.url],
     areaServed: { '@type': 'Place', name: 'Lago di Como' },
-    ...(isPlaceholder(business.legalName) ? {} : { legalName: business.legalName }),
   };
 }
 

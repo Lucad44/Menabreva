@@ -13,7 +13,7 @@ const t = getContent(locale);
 const c = t.chiSiamo;
 const site = Astro.site!;
 const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('home', locale) }, { name: c.breadcrumb, path: path('chiSiamo', locale) }])];
-const initials = (n: string) => (n.startsWith('[[') ? '?' : n.split(' ').map((p) => p[0]).slice(0, 2).join(''));
+const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
 ---
 <Base locale={locale} page="chiSiamo" title={c.seo.title} description={c.seo.description} ogImage={c.seo.ogImage} schema={schema}>
   <PageHero locale={locale} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumb={c.breadcrumb} image="lagoMontagne" />
@@ -21,7 +21,7 @@ const initials = (n: string) => (n.startsWith('[[') ? '?' : n.split(' ').map((p)
   <section class="section section--tight" aria-labelledby="story-title">
     <div class="wrap story">
       <h2 id="story-title" class="h2-sm">{c.story.title}</h2>
-      <p class="ph-note story-text">{c.story.text}</p>
+      <p class="story-text">{c.story.text}</p>
     </div>
   </section>
 

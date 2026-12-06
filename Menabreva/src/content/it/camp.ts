@@ -14,7 +14,7 @@ export const camp = {
   next: {
     eyebrow: 'Il prossimo camp',
     title: 'Dove andiamo la prossima volta?',
-    text: '[[PROSSIMO KITE CAMP: DESTINAZIONE, DATE, PREZZO E COSA È INCLUSO — DA CONFERMARE]]',
+    text: 'Stiamo preparando le prossime partenze. Lasciaci un messaggio e ti avvisiamo appena destinazione e date sono confermate, oppure seguici su Instagram.',
     cta: 'Avvisami per il prossimo camp',
   },
   included: {

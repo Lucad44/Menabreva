@@ -224,7 +224,7 @@ figcaption, .caption {
 .on-dark .num { color: var(--gold-300); }
 
 /* Placeholder content (visible on purpose until real content is provided) */
-.ph-note { font-size: var(--step--1); color: var(--sunset-700); }
+.note { font-size: var(--step--1); color: var(--ink-soft); }
 
 /* ---------- Reveal on scroll (only with JS + motion allowed) ---------- */
 @media (prefers-reduced-motion: no-preference) {

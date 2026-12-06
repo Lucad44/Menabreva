@@ -60,7 +60,7 @@ export const ui = {
   breadcrumbHome: 'Home',
   breadcrumbLabel: 'Percorso di navigazione',
   externalLink: '(si apre in una nuova scheda)',
-  pricePlaceholder: '[[PREZZO DA CONFERMARE]]',
+  pricePlaceholder: 'Prezzo su richiesta',
   priceFrom: 'da',
   duration: 'Durata',
   level: 'Livello',

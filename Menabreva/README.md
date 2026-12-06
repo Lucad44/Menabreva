@@ -2,7 +2,7 @@
 
 Sito della scuola di kitesurf **Menabreva** (Dorio, Lago di Como). Statico, generato con [Astro](https://astro.build): ogni pagina è HTML già pronto, senza server Node, ideale per l'hosting condiviso Hostinger.
 
-- **Contenuti da completare** → [`PLACEHOLDERS.md`](PLACEHOLDERS.md)
+- **Contenuti da confermare** → [`PLACEHOLDERS.md`](PLACEHOLDERS.md)
 - **Build di produzione** → repository `MenabrevaRelease`
 
 ## Comandi
@@ -14,13 +14,13 @@ npm run build        # genera dist/
 npm run release      # build + copia dist/ in ../../MenabrevaRelease (pulisce i file vecchi)
 ```
 
-Imposta il dominio definitivo prima della release (serve per canonical, sitemap, Open Graph):
+Il dominio è `https://menabreva.com` (canonical, sitemap, Open Graph). Per una build su un altro dominio:
 
 ```bash
-SITE_URL=https://www.tuodominio.it npm run release
+SITE_URL=https://menabreva.com npm run release
 ```
 
-(oppure cambia il valore di riserva in `astro.config.mjs`). Requisiti: Node 20+.
+(il valore predefinito è in `astro.config.mjs`). Requisiti: Node 20+.
 
 ## Struttura
 

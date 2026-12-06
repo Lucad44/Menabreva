@@ -179,15 +179,11 @@ const href = (ref: string) => {
     <div class="wrap">
       <p class="eyebrow">{h.testimonials.eyebrow}</p>
       <h2 id="quotes-title" class="h2-sm">{h.testimonials.title}</h2>
-      <ul role="list" class="quote-list">
-        {h.testimonials.items.map((q, i) => (
-          <li class="reveal" style={`--d:${i * 0.08}s`}>
-            <figure>
-              <blockquote><p>{q.quote}</p></blockquote>
-              <figcaption><strong>{q.name}</strong> · {q.meta}</figcaption>
-            </figure>
-          </li>
-        ))}
+      <p class="lead quotes-text">{h.testimonials.text}</p>
+      <ul role="list" class="quote-links">
+        <li><a class="btn btn--ghost" href={business.social.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" />Instagram<span class="sr-only"> {t.ui.externalLink}</span></a></li>
+        <li><a class="btn btn--ghost" href={business.social.facebook.url} target="_blank" rel="noopener"><Icon name="facebook" />Facebook<span class="sr-only"> {t.ui.externalLink}</span></a></li>
+        <li><a class="btn btn--ghost" href={business.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" />{h.testimonials.review}<span class="sr-only"> {t.ui.externalLink}</span></a></li>
       </ul>
     </div>
   </section>
@@ -311,12 +307,8 @@ const href = (ref: string) => {
   }
 
   /* QUOTES */
-  .quote-list { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
-  @media (min-width: 900px) { .quote-list { grid-template-columns: repeat(3, 1fr); } }
-  .quote-list figure { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; margin: 0; padding: 1.75rem; background: var(--breva-50); border-radius: var(--radius); }
-  blockquote { font-family: var(--f-display); font-style: italic; font-size: var(--step-1); line-height: 1.4; }
-  blockquote::before { content: '“'; display: block; font-size: 3.5rem; line-height: 0.6; color: var(--sunset-600); margin-bottom: 0.5rem; font-style: normal; }
-  .quote-list figcaption { font-family: var(--f-sans); font-style: normal; font-size: 0.92rem; }
+  .quotes-text { margin-top: 1rem; max-width: 60ch; }
+  .quote-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
   /* FAQ */
   .faq-grid { display: grid; gap: 2.5rem; }

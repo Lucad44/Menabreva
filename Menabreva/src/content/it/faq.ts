@@ -10,7 +10,7 @@ export interface FaqGroup {
   items: FaqItem[];
 }
 
-/** Answers use only facts from the previous site; unknowns are marked [[...]]. */
+/** Answers use only facts from the previous site; anything not confirmed is handled “on request”. */
 export const faq: FaqGroup[] = [
   {
     title: 'I corsi',
@@ -27,21 +27,21 @@ export const faq: FaqGroup[] = [
       },
       {
         q: 'L’attrezzatura è inclusa?',
-        a: 'Sì, nei corsi l’attrezzatura è inclusa: materiale manutenuto e aggiornato. [[MUTA E CASCO INCLUSI? DA CONFERMARE]]',
+        a: 'Sì, nei corsi l’attrezzatura è inclusa: materiale manutenuto e aggiornato. Per muta e casco scrivici prima di partire: ti diciamo cosa portare.',
         home: true,
       },
       {
         q: 'Quanto costa un corso di kitesurf?',
-        a: '[[PREZZI CORSI DA CONFERMARE]] Scrivici le date e il tuo livello: ti mandiamo il prezzo esatto e la disponibilità.',
+        a: 'Il prezzo dipende dal corso, dalla durata e dal periodo. Scrivici le date e il tuo livello: ti mandiamo il prezzo esatto e la disponibilità.',
         home: true,
       },
       {
         q: 'Le lezioni sono di gruppo o individuali?',
-        a: 'Lavoriamo in gruppi ridotti, per avere sempre l’istruttore vicino. [[LEZIONI PRIVATE: DISPONIBILITÀ E PREZZO DA CONFERMARE]]',
+        a: 'Lavoriamo in gruppi ridotti, per avere sempre l’istruttore vicino. Preferisci lezioni individuali? Chiedicelo e valutiamo insieme date e modalità.',
       },
       {
         q: 'C’è un’età minima per fare il corso?',
-        a: '[[ETÀ MINIMA E REQUISITI (ES. SAPER NUOTARE) DA CONFERMARE]]',
+        a: 'Ti serve stare a tuo agio in acqua e saper nuotare. Per l’età minima e per i casi particolari scrivici: valutiamo insieme, caso per caso.',
       },
     ],
   },
@@ -55,7 +55,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: 'Cosa succede se non c’è vento?',
-        a: 'Il vento lo controlliamo ogni giorno e, se serve, ci spostiamo dove soffia meglio. Se proprio non entra: [[POLITICA GIORNI SENZA VENTO (RECUPERO / RIMBORSO) DA CONFERMARE]]',
+        a: 'Il vento lo controlliamo ogni giorno e, se serve, ci spostiamo dove soffia meglio. Se proprio non entra, ti avvisiamo e troviamo insieme la soluzione migliore per riorganizzare le lezioni.',
       },
       {
         q: 'Dove si trova la scuola?',
@@ -73,7 +73,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: 'Sono previsti i pasti?',
-        a: 'Puoi partire con una colazione energetica e chiudere la giornata con una cena preparata con ingredienti locali freschi. Se preferisci, c’è una cucina attrezzata dove prepararti da mangiare. [[PASTI INCLUSI O A PARTE? PREZZI DA CONFERMARE]]',
+        a: 'Puoi partire con una colazione energetica e chiudere la giornata con una cena preparata con ingredienti locali freschi. Se preferisci, c’è una cucina attrezzata dove prepararti da mangiare. Come funzionano i pasti durante il tuo soggiorno te lo diciamo quando prenoti.',
       },
     ],
   },
@@ -86,7 +86,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: 'Posso venire con un gruppo di amici?',
-        a: 'Certo, anzi: è il modo più bello di vivere il lago. Scrivici le date e quanti siete, e organizziamo lezioni e alloggio insieme. [[CONDIZIONI / SCONTI GRUPPI DA CONFERMARE]]',
+        a: 'Certo, anzi: è il modo più bello di vivere il lago. Scrivici le date e quanti siete, e organizziamo lezioni e alloggio insieme. Ti prepariamo una proposta su misura.',
       },
     ],
   },

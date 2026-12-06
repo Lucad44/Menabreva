@@ -29,7 +29,7 @@ const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('h
           </li>
         ))}
       </ol>
-      <p class="ph-note">{c.day.note}</p>
+      <p class="note">{c.day.note}</p>
     </div>
   </section>
 
@@ -40,8 +40,8 @@ const schema = [breadcrumbNode(site, [{ name: t.ui.breadcrumbHome, path: path('h
         <p class="eyebrow">{c.lake.eyebrow}</p>
         <h2 id="lake-title" class="h2-sm">{c.lake.title}</h2>
         <p class="prose">{c.lake.text}</p>
-        <p class="ph-note">{c.lake.menu}</p>
-        <p class="ph-note">{c.diet}</p>
+        <p class="note">{c.lake.menu}</p>
+        <p class="note">{c.diet}</p>
         <a class="link-arrow" href={path('kiteHouse', locale)}>{t.home.stay.linkStay}</a>
       </div>
     </div>

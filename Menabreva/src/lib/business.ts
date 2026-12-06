@@ -6,7 +6,6 @@
 export const business = {
   name: 'Menabreva',
   fullName: 'Menabreva Kitesurf Dorio',
-  legalName: '[[RAGIONE SOCIALE E P. IVA DA CONFERMARE]]',
   phone: { href: 'tel:+393475748386', display: '+39 347 574 8386', e164: '+393475748386' },
   whatsapp: '393475748386',
   email: 'menabreva@gmail.com',

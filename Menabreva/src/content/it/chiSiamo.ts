@@ -13,7 +13,7 @@ export const chiSiamo = {
   },
   story: {
     title: 'La nostra storia',
-    text: '[[LA STORIA DI MENABREVA: ANNO DI FONDAZIONE, CHI L’HA FONDATA, DA DOVE NASCE IL NOME — DA INSERIRE]]',
+    text: 'Menabreva nasce a Dorio, sull’Alto Lago di Como, da una passione semplice: il vento. Oggi è una scuola di kitesurf con formazione MSP Italia, l’unica kite house del lago, cene in compagnia e kite camp in giro per il mondo. Il nome dice già tutto: qui si vive seguendo la Breva.',
   },
   values: {
     eyebrow: 'Come lavoriamo',
@@ -33,12 +33,7 @@ export const chiSiamo = {
       {
         name: 'Junior Della Bosca',
         role: 'Istruttore di kiteboarding',
-        bio: 'Diploma MSP Italia di Istruttore III, settore Vela – Kiteboarding (2019). [[BREVE BIO, ANNI DI ESPERIENZA E FOTO DA INSERIRE]]',
-      },
-      {
-        name: '[[NOME ISTRUTTORE]]',
-        role: '[[RUOLO / QUALIFICA]]',
-        bio: '[[BREVE BIO DA INSERIRE]]',
+        bio: 'Diploma MSP Italia di Istruttore III, settore Vela – Kiteboarding (2019).',
       },
     ],
   },

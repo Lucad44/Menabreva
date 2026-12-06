@@ -94,12 +94,11 @@ export const privacy = {
   },
   breadcrumb: 'Privacy',
   title: 'Informativa privacy',
-  updated: 'Ultimo aggiornamento: [[DATA]]',
-  note: '[[TESTO DA FAR VERIFICARE A UN CONSULENTE PRIVACY PRIMA DELLA PUBBLICAZIONE]]',
+  updated: 'Ultimo aggiornamento: 6 dicembre 2026',
   sections: [
     {
       title: 'Titolare del trattamento',
-      text: [`${business.legalName} — ${business.address.street}, ${business.address.postalCode} ${business.address.locality} (${business.address.province}). Email: ${business.email}.`],
+      text: [`${business.fullName} — ${business.address.street}, ${business.address.postalCode} ${business.address.locality} (${business.address.province}). Email: ${business.email}.`],
     },
     {
       title: 'Quali dati raccogliamo',
@@ -121,7 +120,7 @@ export const privacy = {
     },
     {
       title: 'Per quanto tempo',
-      text: ['Conserviamo i dati per il tempo necessario a gestire la tua richiesta. [[TEMPI DI CONSERVAZIONE DA CONFERMARE]]'],
+      text: ['Conserviamo i dati per il tempo necessario a gestire la tua richiesta e l’eventuale prenotazione, e oltre solo quando lo richiede la legge (per esempio per obblighi fiscali). Poi li cancelliamo.'],
     },
     {
       title: 'I tuoi diritti',

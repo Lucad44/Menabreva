@@ -24,7 +24,7 @@ export const corsi = {
     title: 'Dalla prima chat alla prima planata.',
     steps: [
       { title: 'Ci scrivi', text: 'Su WhatsApp, al telefono o dal modulo: dicci le date, il tuo livello e se ti serve un posto per dormire.' },
-      { title: 'Ti consigliamo', text: 'Ti suggeriamo il corso giusto e ti confermiamo la disponibilità. [[MODALITÀ DI CONFERMA / ACCONTO DA CONFERMARE]]' },
+      { title: 'Ti consigliamo', text: 'Ti suggeriamo il corso giusto e ti confermiamo disponibilità e prezzo per le tue date.' },
       { title: 'Si va in acqua', text: 'Ogni giorno scegliamo lo spot in base al vento. Tu pensi solo a divertirti: l’attrezzatura la mettiamo noi.' },
     ],
   },
@@ -32,13 +32,13 @@ export const corsi = {
     eyebrow: 'Rider esperti',
     title: 'Noleggio e uscite',
     text: 'Navighi già in autonomia ma viaggi leggero? Vieni a uscire con noi: conosciamo lo spot e sappiamo dove e quando entra il vento.',
-    placeholder: '[[NOLEGGIO ATTREZZATURA: COSA È DISPONIBILE (KITE, TAVOLE, FOIL), TARIFFE ORARIE/GIORNALIERE DA CONFERMARE]]',
+    note: 'Ti serve anche l’attrezzatura? Scrivici su WhatsApp con le date: ti diciamo cosa è disponibile e a che condizioni.',
   },
   groups: {
     eyebrow: 'Gruppi di amici',
     title: 'Venite in tanti, vi organizziamo noi.',
     text: 'Un weekend tra amici, una vacanza diversa, un regalo di gruppo: mettiamo insieme lezioni, Kite House e cene, così voi pensate solo al vento.',
-    placeholder: '[[PACCHETTI GRUPPO / CORSO + ALLOGGIO: CONDIZIONI E PREZZI DA CONFERMARE]]',
+    note: 'Dicci date e quanti siete: ti mandiamo una proposta su misura con corso, alloggio e cene.',
   },
   instructor: {
     title: 'Vuoi insegnare?',

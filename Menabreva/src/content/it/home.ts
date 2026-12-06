@@ -59,7 +59,7 @@ export const home = {
       },
       {
         who: 'Ho la mia indipendenza, cerco vento e attrezzatura',
-        what: 'Vieni a uscire con noi sullo spot del giorno. [[NOLEGGIO ATTREZZATURA: DISPONIBILITÀ E PREZZI DA CONFERMARE]]',
+        what: 'Vieni a uscire con noi sullo spot del giorno. Ti serve attrezzatura? Scrivici e vediamo cosa possiamo metterti a disposizione.',
         link: 'Noleggio e uscite',
         href: 'corsi#noleggio',
         image: 'kiteWindsurf',
@@ -106,12 +106,9 @@ export const home = {
 
   testimonials: {
     eyebrow: 'Dicono di noi',
-    title: 'Le parole di chi è passato di qui.',
-    items: [
-      { quote: '[[RECENSIONE REALE DA INSERIRE — es. da Google o Facebook]]', name: '[[NOME]]', meta: '[[CORSO / ANNO]]' },
-      { quote: '[[RECENSIONE REALE DA INSERIRE]]', name: '[[NOME]]', meta: '[[CORSO / ANNO]]' },
-      { quote: '[[RECENSIONE REALE DA INSERIRE]]', name: '[[NOME]]', meta: '[[CORSO / ANNO]]' },
-    ],
+    title: 'Le storie di chi è passato di qui.',
+    text: 'Foto, video e racconti delle giornate in acqua li trovi sui nostri canali. Sei già stato da noi? Lasciaci una recensione su Google: aiuta chi sta scegliendo dove imparare.',
+    review: 'Recensioni su Google',
   },
 
   faq: {

@@ -30,11 +30,11 @@ export const kiteHouse = {
   practical: {
     title: 'Informazioni pratiche',
     items: [
-      { label: 'Camere e posti letto', value: '[[TIPOLOGIA CAMERE E NUMERO POSTI LETTO DA CONFERMARE]]' },
-      { label: 'Bagni', value: '[[BAGNI PRIVATI / IN COMUNE DA CONFERMARE]]' },
-      { label: 'Prezzo a notte', value: '[[PREZZO A NOTTE DA CONFERMARE]]' },
-      { label: 'Check-in / check-out', value: '[[ORARI DA CONFERMARE]]' },
-      { label: 'Pacchetto corso + alloggio', value: '[[PACCHETTO DA DEFINIRE]]' },
+      { label: 'Distanza dall’acqua', value: 'Meno di 2 minuti a piedi' },
+      { label: 'Servizi', value: 'Deposito attrezzatura, spogliatoi, cucina attrezzata' },
+      { label: 'Parcheggio', value: 'Privato e gratuito, di fronte alla struttura' },
+      { label: 'Prezzi e disponibilità', value: 'Su richiesta, in base a date e numero di persone' },
+      { label: 'Corso + alloggio', value: 'Lo organizziamo insieme: scrivici le date' },
       { label: 'Indirizzo', value: 'Via Azzurri d’Italia 1, 23824 Dorio (LC)' },
     ],
   },

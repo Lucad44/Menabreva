@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 
 /**
  * Public URL of the live site (used for canonical URLs, sitemap, Open Graph, JSON-LD).
- * [[DOMINIO DA CONFERMARE]] — set SITE_URL when building, or change the fallback below.
+ * Production domain. Override with SITE_URL when building for another host.
  *   SITE_URL=https://www.tuodominio.it npm run build
  */
-const SITE_URL = process.env.SITE_URL || 'https://www.menabreva.example';
+const SITE_URL = process.env.SITE_URL || 'https://menabreva.com';
 
 export default defineConfig({
   site: SITE_URL,

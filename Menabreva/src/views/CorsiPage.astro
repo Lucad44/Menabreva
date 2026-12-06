@@ -116,7 +116,7 @@ const priceText = (p: number | null) => (typeof p === 'number' ? `${t.ui.priceFr
         <p class="eyebrow">{c.rental.eyebrow}</p>
         <h2 class="h3">{c.rental.title}</h2>
         <p class="prose">{c.rental.text}</p>
-        <p class="ph-note">{c.rental.placeholder}</p>
+        <p class="note">{c.rental.note}</p>
         <a class="link-arrow" href={`${contact}?interesse=${encodeURIComponent('Noleggio attrezzatura')}#prenota`}>{t.ui.cta.askAvailability}</a>
       </article>
       <article id="gruppi" class="duo-item">
@@ -124,7 +124,7 @@ const priceText = (p: number | null) => (typeof p === 'number' ? `${t.ui.priceFr
         <p class="eyebrow">{c.groups.eyebrow}</p>
         <h2 class="h3">{c.groups.title}</h2>
         <p class="prose">{c.groups.text}</p>
-        <p class="ph-note">{c.groups.placeholder}</p>
+        <p class="note">{c.groups.note}</p>
         <a class="link-arrow" href={`${contact}?interesse=${encodeURIComponent('Gruppo di amici')}#prenota`}>{t.ui.cta.askAvailability}</a>
       </article>
     </div>
